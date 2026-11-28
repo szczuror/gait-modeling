@@ -1,6 +1,6 @@
 function [alpha, beta, gamma] = gait_angles(p, t)
 % Closed-form solution of system (1).
-% p = [f, alpha_max, beta_max, l_f, l_t, tau]; tau (optional) shifts the cycle start.
+% p = [f, alpha_max, beta_max, l_f, l_t, tau], optional tau shifts the cycle start.
 
 f = p(1); amax = p(2); bmax = p(3);
 tau = 0;

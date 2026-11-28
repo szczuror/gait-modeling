@@ -1,6 +1,6 @@
 function [alpha, beta, gamma, nSteps] = gait_ode(p, t, relTol, absTol)
 % Numerical solution of system (1) with ode45.
-% Initial conditions from the task at t = 0; tau (p(6)) is not used here.
+% Initial conditions from the task at t = 0, tau (p(6)) is not used here.
 
 if nargin < 3, relTol = 1e-10; end
 if nargin < 4, absTol = 1e-12; end
