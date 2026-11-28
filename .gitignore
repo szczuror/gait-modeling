@@ -1,0 +1,20 @@
+data/*
+data/processed/
+
+results/cache/
+results/figures/*.png
+
+# MATLAB
+*.asv
+*.autosave
+
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.lof
+report/*.lot
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/sections/*.aux
