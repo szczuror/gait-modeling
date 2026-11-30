@@ -15,7 +15,7 @@ eB = abs(pB(1:5) - p(1:5))./p(1:5);
 q = fit_quality(X, gait_positions(pB, t));
 rows = cell(5, 6);
 for i = 1:5
-    rows(i, :) = {names{i}, sprintf('%.2f', p(i)*scale(i)), sprintf('%.4f', pA(i)*scale(i)), ...
+    rows(i, :) = {names{i}, sprintf('%.4f', p(i)*scale(i)), sprintf('%.4f', pA(i)*scale(i)), ...
         sci(eA(i)), sprintf('%.4f', pB(i)*scale(i)), sci(eB(i))};
 end
 latex_table('e2_nominal', {'parametr', 'wartość prawdziwa', 'etap A', 'błąd wzgl. A', ...
@@ -42,7 +42,9 @@ for m = 1:M
     EB(m, :) = [abs(pB(1:5) - p(1:5))./p(1:5), abs(mod(pB(6) - p(6) + T/2, T) - T/2)/T];
 end
 tR = toc;
-names6 = [names, {'$\tau$ (błąd $/T$)'}];
+% relative errors have no units
+names6 = {'$f$', '$\alpha_\mathrm{max}$', '$\beta_\mathrm{max}$', '$l_\mathrm{f}$', '$l_\mathrm{t}$', ...
+    '$\tau$ (błąd $/T$)'};
 rows = cell(6, 5);
 for i = 1:6
     rows(i, :) = {names6{i}, sci(median(EA(:, i))), sci(max(EA(:, i))), ...
