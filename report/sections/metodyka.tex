@@ -1,0 +1,39 @@
+\section{Metodyka eksperymentów}
+
+\subsection{Środowisko obliczeniowe i ustawienia ogólne}
+
+Wszystkie obliczenia wykonaliśmy w środowisku MATLAB R2026b z pakietem Optimization Toolbox (funkcja \texttt{lsqnonlin}). Program składa się z funkcji realizujących model, kinematykę i estymację oraz skryptów eksperymentów. Jego pełny listing zamieściliśmy na końcu sprawozdania. Wewnątrz programu kąty wyrażaliśmy w radianach, długości w centymetrach, częstotliwość w hercach, a czas w sekundach. W sprawozdaniu kąty podajemy w stopniach.
+
+O ile nie zaznaczono inaczej, używaliśmy parametrów nominalnych: $f = \qty{0.95}{Hz}$, $\amax = \ang{18}$, $\bmax = \ang{30}$, $\lfem = \qty{36}{cm}$, $\ltib = \qty{32}{cm}$ i $\tau = 0$.
+\subsection{Weryfikacja rozwiązania układu}
+\label{sec:met-weryfikacja}
+
+Układ~\eqref{eq:model} z warunkami początkowymi z treści zadania rozwiązaliśmy funkcją \texttt{ode45} na przedziale $[0, 2T]$, a wartości rozwiązania numerycznego w \num{2001} równomiernie rozłożonych chwilach obliczyliśmy funkcją \texttt{deval}, która korzysta z interpolacji wbudowanej w \texttt{ode45}~\cite{ode45}. W tych samych chwilach obliczyliśmy rozwiązanie zamknięte~\eqref{eq:alpha}--\eqref{eq:beta}. Miarą błędu były wartości $\max|\Delta\alpha|$ i $\max|\Delta\beta|$, gdzie $\Delta\alpha$ i $\Delta\beta$ to różnice między rozwiązaniem numerycznym a zamkniętym. Obliczenia powtórzyliśmy dla $\mathrm{RelTol} \in \{\num{e-3}, \num{e-6}, \num{e-8}, \num{e-10}\}$ przy $\mathrm{AbsTol} = \mathrm{RelTol}/100$ i dla każdej tolerancji zanotowaliśmy liczbę kroków całkowania. Położenie i wysokość obu garbów $\beta$ wyznaczyliśmy ze wzoru~\eqref{eq:beta} na siatce \num{200001} równomiernie rozłożonych punktów w przedziale $[0, T]$.
+
+\subsection{Dane syntetyczne i ustawienia estymatora}
+\label{sec:met-estymator}
+
+Dane syntetyczne wygenerowaliśmy funkcją \texttt{ode45} z tolerancjami $\mathrm{RelTol} = \num{e-10}$ i $\mathrm{AbsTol} = \num{e-12}$. Położenia obliczyliśmy ze wzorów~\eqref{eq:knee}--\eqref{eq:ankle} w chwilach $t_n = (n - 1)/\fs$, $n = 1, \ldots, N$, przy częstotliwości próbkowania $\fs = \qty{100}{Hz}$ i czasie obserwacji \qty{5}{s}, czyli dla $N = 501$ próbek. Aby uzyskać dane z $\tau \neq 0$, rozwiązywaliśmy układ od chwili $0$ z warunkami początkowymi z treści zadania, a jako dane braliśmy okno zaczynające się w chwili $t_0 = (-\tau) \bmod T$. Maksymalne wychylenie uda do tyłu wypada wtedy w oknie w chwili $\tau$.
+
+W etapie A estymatora długość FFT wynosiła $\Nfft = 64 \cdot 2^{\lceil \log_2 N \rceil}$, czyli dla $N = 501$ było to \num{32768} punktów i krok siatki częstotliwości $\fs/\Nfft \approx \qty{3.1e-3}{Hz}$. W etapie B użyliśmy funkcji \texttt{lsqnonlin} z algorytmem \emph{trust-region-reflective}, tolerancjami \texttt{FunctionTolerance}, \texttt{StepTolerance} i \texttt{OptimalityTolerance} równymi \num{e-12} oraz domyślnym przybliżeniem jakobianu ilorazami różnicowymi. Przyjęliśmy następujące ograniczenia: $f \in [0.1, 5]$~Hz, $\amax \in [0, \pi/2]$, $\bmax \in [0, 2\pi]$, $\lfem, \ltib \in [0, 200]$~cm oraz $\tau \in [\hat{\tau}_\mathrm{A} - \hat{T}_\mathrm{A}/2,\ \hat{\tau}_\mathrm{A} + \hat{T}_\mathrm{A}/2]$, gdzie $\hat{\tau}_\mathrm{A}$ i $\hat{T}_\mathrm{A} = 1/\hat{f}_\mathrm{A}$ to wyniki etapu A. Po optymalizacji sprowadziliśmy $\hat{\tau}$ do przedziału $[0, 1/\hat{f})$ operacją modulo. Optymalizację uznawaliśmy za nieudaną, gdy funkcja \texttt{lsqnonlin} zwróciła niedodatni kod zakończenia (\texttt{exitflag}).
+
+\subsection{Test estymatora na danych bez szumu}
+\label{sec:met-bezszumu}
+
+Estymator uruchomiliśmy najpierw na danych bez szumu wygenerowanych dla parametrów nominalnych i porównaliśmy wyniki etapów A i B z wartościami prawdziwymi, obliczając moduły błędów względnych $|e_j|$. Następnie powtórzyliśmy test dla 50 zestawów parametrów losowanych niezależnie z rozkładów jednostajnych na przedziałach $f \in [0.7, 1.3]$~Hz, $\amax \in [\ang{10}, \ang{30}]$, $\bmax \in [\ang{20}, \ang{70}]$, $\lfem, \ltib \in [28, 50]$~cm i $\tau \in [0, T)$. Generator liczb losowych zainicjowaliśmy ziarnem 2026 (\texttt{rng(2026)}). Dla każdego parametru obliczyliśmy medianę i maksimum $|e_j|$ z 50 zestawów oraz policzyliśmy nieudane optymalizacje.
+
+\subsection{Wpływ niepewności danych pomiarowych}
+\label{sec:met-szum}
+
+Do danych bez szumu wygenerowanych dla parametrów nominalnych (\qty{5}{s}, \qty{100}{Hz}) dodaliśmy szum: do każdej z czterech współrzędnych niezależny ciąg $\varepsilon_n$ o wartości oczekiwanej $0$ i odchyleniu standardowym $\sigma$. Rozważyliśmy cztery typy szumu:
+\begin{enumerate}
+  \item gaussowski: $\varepsilon_n = \sigma z_n$, gdzie $z_n \sim \mathcal{N}(0, 1)$ są niezależne;
+  \item jednostajny: $\varepsilon_n \sim \mathcal{U}(-\sqrt{3}\sigma, \sqrt{3}\sigma)$, niezależne;
+  \item skorelowany AR(1): $\varepsilon_n = \rho\, \varepsilon_{n-1} + \sigma \sqrt{1 - \rho^2}\, z_n$ z $\rho = 0.9$ i $\varepsilon_0 \sim \mathcal{N}(0, \sigma^2)$, czyli z rozkładu stacjonarnego, dzięki czemu wariancja jest stała od pierwszej próbki;
+  \item z obserwacjami odstającymi: $\varepsilon_n = \sigma z_n (1 + 4 u_n)/\sqrt{2.2}$, gdzie $u_n = 1$ z prawdopodobieństwem $0.05$, a w przeciwnym razie $u_n = 0$. Średnio 5\% próbek ma więc 5 razy większe odchylenie standardowe, a dzielnik $\sqrt{0.95 + 0.05 \cdot 25} = \sqrt{2.2}$ zapewnia wariancję $\sigma^2$.
+\end{enumerate}
+Wszystkie typy szumu mają tę samą wariancję $\sigma^2$, więc można je porównywać przy tym samym $\sigma$. Rozważyliśmy poziomy $\sigma \in \{0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5\}$~cm i dla każdej pary (typ szumu, $\sigma$) wykonaliśmy $M = 500$ powtórzeń, czyli łącznie \num{18000} estymacji. Przed $m$-tym powtórzeniem inicjowaliśmy generator liczb losowych ziarnem $m$ (\texttt{rng(m)}). Dzięki temu $m$-te powtórzenie korzysta z tych samych liczb losowych na każdym poziomie $\sigma$ (metoda wspólnych liczb losowych), więc różnice między poziomami nie są zaburzone przypadkowymi różnicami realizacji szumu.
+
+Dla każdej pary (typ szumu, $\sigma$) obliczyliśmy, osobno dla etapów A i B, obciążenie $b_j$, odchylenie standardowe $s_j$ i względny błąd średniokwadratowy $r_j$ wszystkich sześciu parametrów oraz liczbę nieudanych optymalizacji. Nachylenie zależności $r_j(\sigma)$ w skali logarytmicznej wyznaczyliśmy regresją liniową $\ln r_j$ względem $\ln \sigma$ na wszystkich dziewięciu poziomach. Dla każdego powtórzenia obliczyliśmy też $\RMSE_\mathrm{k}$ i $\RMSE_\mathrm{a}$ trajektorii wyznaczonych z modelu względem trajektorii prawdziwych i uśredniliśmy je z $M$ powtórzeń. Punktem odniesienia była wartość $\sqrt{2}\sigma$, czyli RMSE samych danych zaszumionych (dwie współrzędne, każda z wariancją $\sigma^2$). Przykładowe dopasowanie pokazaliśmy dla szumu gaussowskiego z $\sigma = \qty{1}{cm}$ i ziarna 1. Średnie i odchylenia standardowe estymat zestawiliśmy dla $\sigma \in \{0.1, 0.5, 2\}$~cm.
+
+% Real data preparation and fitting settings are added with stages 5 and 6.

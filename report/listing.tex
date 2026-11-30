@@ -1,0 +1,41 @@
+\section*{Listing programów}
+\addcontentsline{toc}{section}{Listing programów}
+
+% Polish letters in MATLAB strings need explicit mapping in listings
+\lstset{
+  style=Matlab-editor,
+  basicstyle=\mlttfamily\small,
+  literate={ą}{{\k{a}}}1 {ć}{{\'c}}1 {ę}{{\k{e}}}1 {ł}{{\l{}}}1 {ń}{{\'n}}1
+           {ó}{{\'o}}1 {ś}{{\'s}}1 {ź}{{\'z}}1 {ż}{{\.z}}1
+           {Ą}{{\k{A}}}1 {Ć}{{\'C}}1 {Ę}{{\k{E}}}1 {Ł}{{\L{}}}1 {Ń}{{\'N}}1
+           {Ó}{{\'O}}1 {Ś}{{\'S}}1 {Ź}{{\'Z}}1 {Ż}{{\.Z}}1,
+}
+
+\newcommand{\plik}[2]{%
+  \par\medskip\noindent plik \texttt{\detokenize{#2}}\par\nopagebreak
+  \lstinputlisting{../#1/#2}}
+
+\subsection*{Konfiguracja ścieżek}
+\plik{.}{setup_paths.m}
+
+\subsection*{Model i estymator}
+\plik{src}{gait_angles.m}
+\plik{src}{gait_ode.m}
+\plik{src}{forward_kinematics.m}
+\plik{src}{inverse_kinematics.m}
+\plik{src}{gait_positions.m}
+\plik{src}{synthetic_positions.m}
+\plik{src}{estimate_initial.m}
+\plik{src}{estimate_params.m}
+\plik{src}{fit_quality.m}
+\plik{src}{add_noise.m}
+
+\subsection*{Rysunki i tabele}
+\plik{helpers}{fig_style.m}
+\plik{helpers}{save_fig.m}
+\plik{helpers}{latex_table.m}
+
+\subsection*{Eksperymenty}
+\plik{experiments}{e1_model.m}
+\plik{experiments}{e2_synthetic_check.m}
+\plik{experiments}{e3_noise.m}

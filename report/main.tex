@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{../results/figures/}}
+\usepackage{booktabs}
+\usepackage{adjustbox}
+\usepackage{longtable}
+\usepackage{rotating}
+% Let floats stay closer to their references
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.}, exponent-product=\cdot}
+\usepackage{caption}
+\captionsetup{labelsep=period, font=small}
+\captionsetup[table]{position=top}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[numbered,framed]{matlab-prettifier}
+% Bera Mono (listing font) is not in the default pdftex map of every TeX Live install
+\pdfmapfile{+bera.map}
+\usepackage[hidelinks]{hyperref}
+
+\addto\captionspolish{%
+  \renewcommand{\figurename}{Rys.}%
+  \renewcommand{\tablename}{Tabela}%
+  \renewcommand{\refname}{Literatura}%
+}
+
+% Symbols as in the task statement, optional argument extends the subscript (\xk[,n])
+\newcommand{\amax}{\alpha_\mathrm{max}}
+\newcommand{\bmax}{\beta_\mathrm{max}}
+\newcommand{\lfem}[1][]{l_{\mathrm{f}#1}}
+\newcommand{\ltib}[1][]{l_{\mathrm{t}#1}}
+\newcommand{\xk}[1][]{x_{\mathrm{k}#1}}
+\newcommand{\yk}[1][]{y_{\mathrm{k}#1}}
+\newcommand{\xa}[1][]{x_{\mathrm{a}#1}}
+\newcommand{\ya}[1][]{y_{\mathrm{a}#1}}
+\newcommand{\fs}{f_\mathrm{s}}
+\newcommand{\Nfft}{N_\mathrm{FFT}}
+\newcommand{\pvec}{\mathbf{p}}
+\newcommand{\atantwo}{\operatorname{atan2}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+
+\newcommand{\prowadzacy}{Jakub Wagner}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\large Politechnika Warszawska\\Wydział Matematyki i Nauk Informacyjnych\par}
+  \vspace{5cm}
+  {\Large Modelowanie matematyczne\par}
+  \vspace{1cm}
+  {\LARGE\bfseries Modelowanie chodu człowieka\par}
+  \vspace{0.5cm}
+  {\large Sprawozdanie z zadania projektowego nr 1\par}
+  \vfill
+  {\large Zespół nr 6: Igor Kowalik, Michał Juszkiewicz\par}
+  \vspace{0.5cm}
+  {\large Prowadzący: \prowadzacy\par}
+  \vspace{3cm}
+  {\large Warszawa, \today\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\input{symbole}
+\clearpage
+
+\input{sections/wprowadzenie}
+\input{sections/metodyka}
+\input{sections/wyniki}
+\clearpage
+\input{sections/wnioski}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Literatura}
+\input{literatura}
+
+\clearpage
+\input{listing}
+
+\end{document}
