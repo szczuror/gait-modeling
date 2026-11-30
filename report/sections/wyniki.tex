@@ -26,7 +26,7 @@ Rys.~\ref{fig:traj} przedstawia trajektorie kolana i kostki w jednym cyklu oraz 
 
 \begin{figure}[htb]
   \centering
-  \includegraphics[width=0.62\textwidth]{e1_trajectories.pdf}
+  \includegraphics[width=0.75\textwidth]{e1_trajectories.pdf}
   \caption{Trajektorie środka stawu kolanowego i środka stawu skokowego w jednym cyklu chodu dla parametrów nominalnych oraz położenie kończyny w sześciu chwilach rozłożonych co $T/6$ od $t = 0$. Środek stawu biodrowego zaznaczyliśmy kwadratem.}
   \label{fig:traj}
 \end{figure}
@@ -97,8 +97,8 @@ Typy szumu porównaliśmy przy $\sigma = \qty{1}{cm}$ w Tabeli~\ref{tab:typy} i 
 Etap A jest natomiast obciążony, co widać na Rys.~\ref{fig:bledy} i w Tabeli~\ref{tab:estymaty}:
 \begin{itemize}
   \item Dla małych $\sigma$ błąd $\hat{f}_\mathrm{A}$ i $\hat{\tau}_\mathrm{A}$ nie zależy od szumu i wynosi \num{9.5e-4} dla $f$ oraz \num{3.4e-3} okresu dla $\tau$, tak jak dla danych bez szumu. Przy $\sigma = \qty{0.1}{cm}$ wszystkie 500 powtórzeń dało nawet tę samą wartość $\hat{f}_\mathrm{A}$, czyli ten sam punkt siatki FFT. Dopiero przy większym $\sigma$ zaczyna przeważać wpływ szumu.
-  \item $\hat{\alpha}_\mathrm{max,A}$ jest zawyżone, bo wariancja ciągu $\alpha_n$ obejmuje też wariancję szumu. Składowa szumu $e_\perp$ prostopadła do kości udowej, o wariancji $\sigma^2$, zmienia kąt $\alpha$ o ok.\ $e_\perp/\lfem$, więc $\hat{\alpha}_\mathrm{max,A} \approx \sqrt{\amax^2 + 2\sigma^2/\lfem^2}$. Dla $\sigma = \qty{2}{cm}$ ten wzór daje \ang{18.554}, a z symulacji otrzymaliśmy \ang{18.559}.
-  \item Długości kości są zawyżone. Dla wektora $\mathbf{v}$ zaburzonego szumem $\mathbf{e}$ o niezależnych składowych z wariancją $\sigma^2$ zachodzi $|\mathbf{v} + \mathbf{e}| \approx |\mathbf{v}| + e_\parallel + e_\perp^2/(2|\mathbf{v}|)$, gdzie $e_\parallel$ i $e_\perp$ to składowe $\mathbf{e}$ równoległa i prostopadła do $\mathbf{v}$. Obciążenie wynosi więc $\sigma^2/(2\lfem)$ dla kości udowej, której tylko jeden koniec jest zaszumiony, i $2\sigma^2/(2\ltib) = \sigma^2/\ltib$ dla kości piszczelowej, której oba końce są zaszumione. Dla $\sigma = \qty{2}{cm}$ otrzymaliśmy obciążenia \qty{0.052}{cm} i \qty{0.135}{cm}, a wzory dają \qty{0.056}{cm} i \qty{0.125}{cm}.
+  \item $\hat{\alpha}_\mathrm{max,A}$ jest zawyżone, bo wariancja ciągu $\alpha_n$ obejmuje też wariancję szumu. Składowa szumu $\varepsilon_\perp$ prostopadła do kości udowej, o wariancji $\sigma^2$, zmienia kąt $\alpha$ o ok.\ $\varepsilon_\perp/\lfem$, więc $\hat{\alpha}_\mathrm{max,A} \approx \sqrt{\amax^2 + 2\sigma^2/\lfem^2}$. Dla $\sigma = \qty{2}{cm}$ ten wzór daje \ang{18.554}, a z symulacji otrzymaliśmy \ang{18.559}.
+  \item Długości kości są zawyżone. Dla wektora $\mathbf{v}$ zaburzonego szumem $\boldsymbol{\varepsilon}$ o niezależnych składowych z wariancją $\sigma^2$ zachodzi $|\mathbf{v} + \boldsymbol{\varepsilon}| \approx |\mathbf{v}| + \varepsilon_\parallel + \varepsilon_\perp^2/(2|\mathbf{v}|)$, gdzie $\varepsilon_\parallel$ i $\varepsilon_\perp$ to składowe $\boldsymbol{\varepsilon}$ równoległa i prostopadła do $\mathbf{v}$. Obciążenie wynosi więc $\sigma^2/(2\lfem)$ dla kości udowej, której tylko jeden koniec jest zaszumiony, i $2\sigma^2/(2\ltib) = \sigma^2/\ltib$ dla kości piszczelowej, której oba końce są zaszumione. Dla $\sigma = \qty{2}{cm}$ otrzymaliśmy obciążenia \qty{0.052}{cm} i \qty{0.135}{cm}, a wzory dają \qty{0.056}{cm} i \qty{0.125}{cm}.
 \end{itemize}
 Etap B usuwa wszystkie te obciążenia i dla szumu gaussowskiego daje mniejsze błędy niż etap A dla wszystkich parametrów i poziomów szumu (Rys.~\ref{fig:bledy}).
 
@@ -113,9 +113,22 @@ Na Rys.~\ref{fig:rmse} przedstawiliśmy RMSE trajektorii kolana i kostki wyznacz
 
 \begin{figure}[htb]
   \centering
-  \includegraphics[width=0.6\textwidth]{e3_example.pdf}
+  \includegraphics[width=0.75\textwidth]{e3_example.pdf}
   \caption{Przykładowe dopasowanie modelu do danych z szumem gaussowskim, $\sigma = \qty{1}{cm}$: dane zaszumione (punkty), trajektorie prawdziwe (linie ciągłe) i trajektorie wyznaczone z modelu po etapie B (linie przerywane).}
   \label{fig:przyklad}
 \end{figure}
+
+\subsection{Estymacja na podstawie jednego cyklu chodu}
+
+Wyniki porównania danych z jednego cyklu i z \qty{5}{s} obserwacji zestawiliśmy w Tabeli~\ref{tab:cykl}. Żadna z 800 optymalizacji nie zakończyła się niepowodzeniem. Po etapie B błędy dla jednego cyklu są tego samego rzędu co dla \qty{5}{s} danych. Błąd $f$ jest ok.\ 4.3 razy większy, bo czas obserwacji jest prawie 5 razy krótszy. Błąd $\bmax$ jest większy ok.\ 1.1 raza, a błędy pozostałych parametrów są mniejsze (0.4--0.9 raza), bo jeden cykl ma dwa razy więcej próbek niż \qty{5}{s} danych.
+
+\begin{table}[htb]
+  \centering
+  \caption{Względny błąd średniokwadratowy $r_j$ estymat po etapach A i B dla danych obejmujących \qty{5}{s} ($\fs = \qty{100}{Hz}$, 501 próbek) i jeden cykl chodu (1001 próbek), szum gaussowski, $\tau = T/2$ (z $M = 200$ powtórzeń). Dla $\tau$ błąd odnieśliśmy do okresu $T$.}
+  \label{tab:cykl}
+  \adjustbox{max width=\textwidth}{\input{../results/tables/e4_single_cycle}}
+\end{table}
+
+Etap A daje natomiast dla jednego cyklu błąd $\hat{f}$ ok.\ 13\% i błąd $\hat{\beta}_\mathrm{max}$ ok.\ 16\%, niezależnie od $\sigma$. Jest to obciążenie samej metody, a nie skutek szumu: dla danych bez szumu błąd $\hat{f}_\mathrm{A}$ wyniósł $+12.9\%$ dla $\tau \in \{0, T/2\}$ i $-16.1\%$ dla $\tau \in \{T/4, 3T/4\}$, przy dwóch cyklach spadł do $3.8\%$, a przy 4.75 cyklu wynosi $0.1\%$ (Tabela~\ref{tab:nominal}). Widmo kosinusoidy obserwowanej przez skończony czas ma wokół częstotliwości $f$ i $-f$ piki o szerokości rzędu odwrotności czasu obserwacji. Przy jednym cyklu ta szerokość jest porównywalna z $f$, więc pik od częstotliwości ujemnej nakłada się na pik od dodatniej i przesuwa jego maksimum w stronę zależną od fazy przebiegu, czyli od $\tau$ (przeciek widma). Błąd $\hat{f}$ przenosi się na $\hat{\beta}_\mathrm{max}$, bo przebieg $B$ jest obliczany dla $\hat{f}$. Mimo tak odległego punktu startowego etap B we wszystkich badanych przypadkach doprowadził do poprawnych wartości: dla danych bez szumu największy błąd względny wyniósł \num{5.7e-11}.
 
 % Real data results are added with stage 6.

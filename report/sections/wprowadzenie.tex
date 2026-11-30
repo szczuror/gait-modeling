@@ -119,7 +119,10 @@ Parametry wyznaczyliśmy w dwóch etapach. W etapie A obliczyliśmy przybliżone
 \end{enumerate}
 W etapie B zminimalizowaliśmy sumę kwadratów różnic między zmierzonymi położeniami a położeniami wynikającymi z modelu:
 \begin{equation}
-  S(\pvec) = \sum_{n=1}^{N} \Bigl[ \bigl(\xk(t_n; \pvec) - \xk[,n]\bigr)^2 + \bigl(\yk(t_n; \pvec) - \yk[,n]\bigr)^2 + \bigl(\xa(t_n; \pvec) - \xa[,n]\bigr)^2 + \bigl(\ya(t_n; \pvec) - \ya[,n]\bigr)^2 \Bigr],
+  \begin{split}
+    S(\pvec) = \sum_{n=1}^{N} \Bigl[ &\bigl(\xk(t_n; \pvec) - \xk[,n]\bigr)^2 + \bigl(\yk(t_n; \pvec) - \yk[,n]\bigr)^2 \\
+    {}+{} &\bigl(\xa(t_n; \pvec) - \xa[,n]\bigr)^2 + \bigl(\ya(t_n; \pvec) - \ya[,n]\bigr)^2 \Bigr],
+  \end{split}
   \label{eq:cost}
 \end{equation}
 gdzie $\xk(t_n; \pvec)$ itd.\ to położenia obliczone ze wzorów~\eqref{eq:knee}--\eqref{eq:ankle} i~\eqref{eq:alpha}--\eqref{eq:beta} dla parametrów $\pvec$. Do minimalizacji użyliśmy funkcji \texttt{lsqnonlin} z algorytmem \emph{trust-region-reflective}, przeznaczonej do nieliniowej MNK z ograniczeniami przedziałowymi na parametry~\cite{lsqnonlin}. Jeśli błędy pomiaru są niezależne i mają jednakowy rozkład normalny, minimum $S(\pvec)$ jest estymatą największej wiarygodności. Funkcja $S$ może mieć wiele minimów lokalnych względem $f$ i $\tau$, dlatego dobry punkt startowy z etapu A jest potrzebny.
