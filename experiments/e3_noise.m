@@ -206,7 +206,7 @@ for m = 1:numel(sigmaTab)
     stages = {EA, EB};
     for s = 1:2
         Q = estimates(squeeze(stages{s}(1, j, :, :)), p).*scale;
-        cells = arrayfun(@(k) sprintf('\\num{%.4f} $\\pm$ \\num{%.1e}', mean(Q(:, k)), std(Q(:, k))), ...
+        cells = arrayfun(@(k) sprintf('\\num{%.4f} $\\pm$ %s', mean(Q(:, k)), sci(std(Q(:, k)))), ...
             1:nP, 'UniformOutput', false);
         rows(2*(m - 1) + s, :) = [{sprintf('%g', sigmaTab(m)), char('A' + s - 1)}, cells];
     end
