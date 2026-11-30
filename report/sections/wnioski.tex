@@ -1,0 +1,9 @@
+\section{Wnioski}
+
+Układ równań~\eqref{eq:model} ma rozwiązanie w postaci zamkniętej. Dzięki temu mogliśmy sprawdzić dokładność rozwiązania numerycznego i zbudować szybki estymator: \num{18000} estymacji w badaniu Monte Carlo zajęło ok.\ dwóch minut. Porównanie z rozwiązaniem zamkniętym pokazało, że przy domyślnej tolerancji funkcji \texttt{ode45} błąd kąta w stawie kolanowym wynosi ok.\ \ang{0.2}, więc do generowania danych syntetycznych tolerancję trzeba zaostrzyć. Z rozwiązania zamkniętego wynika też, że $\bmax$ nie jest maksymalnym kątem zgięcia w stawie kolanowym, bo amplituda $\beta$ jest proporcjonalna do $\bmax/f$, oraz że kształt przebiegu $\beta$ jest w modelu stały: dwa garby o stałym stosunku wysokości, z których każdy zajmuje połowę cyklu.
+
+Dwuetapowy estymator odtwarza wszystkie parametry z danych bez szumu z błędem względnym poniżej \num{e-9}, czyli na poziomie błędu rozwiązania numerycznego, w szerokim zakresie wartości parametrów i bez ani jednej nieudanej optymalizacji. Etap A daje punkt startowy z dokładnością rzędu 1\%, ale przy danych zaszumionych jest obciążony: zawyża długości kości i amplitudę kąta w stawie biodrowym, a jego dokładność wyznaczania $f$ i $\tau$ jest ograniczona gęstością siatki FFT. Etap B usuwa te obciążenia, więc jest niezbędny.
+
+Błąd estymat po etapie B jest proporcjonalny do odchylenia standardowego szumu i praktycznie nieobciążony. Przy szumie o odchyleniu standardowym \qty{1}{cm} względne błędy średniokwadratowe wszystkich parametrów są mniejsze niż 1\%, a najbardziej wrażliwy na szum jest parametr $\bmax$. O dokładności estymacji decyduje wariancja szumu i jego korelacja w czasie, a nie kształt rozkładu: szum skorelowany zwiększa błędy kilkukrotnie w porównaniu z szumem nieskorelowanym o tej samej wariancji.
+
+% Conclusions on the real data (usefulness and limitations of the model) are added after stage 6.

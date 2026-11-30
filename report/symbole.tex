@@ -1,0 +1,67 @@
+\section*{Lista symboli matematycznych}
+\addcontentsline{toc}{section}{Lista symboli matematycznych i akronimów}
+
+\begin{longtable}{@{}p{3.2cm}p{12.2cm}@{}}
+  \multicolumn{2}{@{}l}{\textbf{Model}}\\[2pt]
+  $t$ & czas [s]\\
+  $\alpha(t)$, $\beta(t)$ & kąt zgięcia w stawie biodrowym i w stawie kolanowym [\si{\degree}]\\
+  $\gamma(t)$ & funkcja pomocnicza w układzie~\eqref{eq:model}\\
+  $f$ & kadencja, czyli częstotliwość cykli chodu [Hz]\\
+  $T$ & okres cyklu chodu, $T = 1/f$ [s]\\
+  $\omega$ & pulsacja, $\omega = 2\pi f$ [rad/s]\\
+  $\amax$, $\bmax$ & parametry związane z zakresami kątów $\alpha$ i $\beta$ [\si{\degree}]\\
+  $\lfem$, $\ltib$ & długość kości udowej i kości piszczelowej [cm]\\
+  $\xk$, $\yk$ & współrzędne środka stawu kolanowego wzdłuż kierunku chodu i w pionie [cm]\\
+  $\xa$, $\ya$ & współrzędne środka stawu skokowego wzdłuż kierunku chodu i w pionie [cm]\\
+  $\atantwo(y, x)$ & dwuargumentowa funkcja arcus tangens, $\atantwo(y, x) \in [-\pi, \pi]$\\
+  $a \bmod b$ & reszta z dzielenia $a$ przez $b$, należąca do $[0, b)$\\
+  $\theta(t)$ & faza cyklu przesunięta o $\pi$, wzór~\eqref{eq:theta}\\
+  $B(t)$ & przebieg kąta $\beta$ dla $\bmax = 1$\\
+  $\tau$ & chwila maksymalnego wychylenia kości udowej do tyłu [s]\\
+  $\pvec$ & wektor parametrów, $\pvec = [f, \amax, \bmax, \lfem, \ltib, \tau]^\mathrm{T}$\\
+  $p_j$ & $j$-ty element wektora $\pvec$\\
+  $\Delta\alpha$, $\Delta\beta$ & różnica między rozwiązaniem numerycznym a zamkniętym [rad]\\
+  RelTol, AbsTol & tolerancja względna i bezwzględna funkcji \texttt{ode45}\\[6pt]
+  \multicolumn{2}{@{}l}{\textbf{Dane i estymacja}}\\[2pt]
+  $\hat{f}$, $\hat{\tau}$ itd. & estymaty parametrów; indeks A oznacza wynik etapu A, np.\ $\hat{f}_\mathrm{A}$\\
+  $N$, $n$ & liczba próbek i numer próbki\\
+  $t_n$ & chwila pobrania $n$-tej próbki [s]\\
+  $\fs$ & częstotliwość próbkowania [Hz]\\
+  $t_0$ & początek okna danych syntetycznych w rozwiązaniu układu [s]\\
+  $\xk[,n]$, $\yk[,n]$, $\xa[,n]$, $\ya[,n]$ & zmierzone współrzędne w chwili $t_n$ [cm]\\
+  $\xk(t_n; \pvec)$ itd. & współrzędne obliczone z modelu dla parametrów $\pvec$ [cm]\\
+  $\alpha_n$, $\beta_n$ & kąty wyznaczone z położeń w $n$-tej próbce, wzór~\eqref{eq:ik}\\
+  $\lfem[,n]$, $\ltib[,n]$ & długości kości wyznaczone z położeń w $n$-tej próbce [cm]\\
+  $\bar{\alpha}$ & średnia ciągu $\alpha_n$\\
+  $\Nfft$ & długość FFT po uzupełnieniu zerami\\
+  $\varphi$ & faza składowej ciągu $\alpha_n$ o pulsacji $\hat{\omega}$ [rad]\\
+  $i$ & jednostka urojona\\
+  $B_n$ & wartość $B(t_n)$ dla $\hat{f}$ i $\hat{\tau}$ z etapu A\\
+  $S(\pvec)$ & suma kwadratów różnic położeń zmierzonych i obliczonych z modelu [cm$^2$]\\[6pt]
+  \multicolumn{2}{@{}l}{\textbf{Badanie wpływu szumu}}\\[2pt]
+  $\varepsilon_n$ & szum dodany do współrzędnej w $n$-tej próbce [cm]\\
+  $\sigma$ & odchylenie standardowe szumu [cm]\\
+  $z_n$ & zmienna losowa o rozkładzie normalnym standardowym\\
+  $u_n$ & zmienna losowa równa 1 z prawdopodobieństwem 0.05, a 0 w przeciwnym razie\\
+  $\rho$ & współczynnik procesu AR(1)\\
+  $\mathcal{N}(\mu, \sigma^2)$ & rozkład normalny o wartości oczekiwanej $\mu$ i wariancji $\sigma^2$\\
+  $\mathcal{U}(a, b)$ & rozkład jednostajny na przedziale $[a, b]$\\
+  $M$, $m$ & liczba powtórzeń w metodzie Monte Carlo i numer powtórzenia\\
+  $e_{j,m}$ & błąd względny estymaty $j$-tego parametru w $m$-tym powtórzeniu\\
+  $b_j$, $s_j$ & obciążenie i odchylenie standardowe błędu względnego $j$-tego parametru\\
+  $r_j$ & względny błąd średniokwadratowy $j$-tego parametru\\
+  $\RMSE_\mathrm{k}$, $\RMSE_\mathrm{a}$ & RMSE trajektorii kolana i kostki z modelu względem trajektorii prawdziwych [cm]\\
+  $\mathbf{v}$, $\mathbf{e}$ & wektor łączący końce kości i jego zaburzenie szumem [cm]\\
+  $e_\parallel$, $e_\perp$ & składowe szumu równoległa i prostopadła do kości [cm]\\
+\end{longtable}
+
+\section*{Lista akronimów}
+
+\begin{longtable}{@{}p{3.2cm}p{12.2cm}@{}}
+  AR(1) & proces autoregresyjny rzędu pierwszego\\
+  DFT & dyskretna transformacja Fouriera\\
+  FFT & szybka transformacja Fouriera (algorytm obliczania DFT)\\
+  MNK & metoda najmniejszych kwadratów\\
+  RMS & pierwiastek ze średniej kwadratów\\
+  RMSE & pierwiastek błędu średniokwadratowego\\
+\end{longtable}
