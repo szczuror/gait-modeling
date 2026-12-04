@@ -1,5 +1,5 @@
 function [alpha, beta, lf, lt] = inverse_kinematics(X)
-% Positions X = [xk yk xa ya] -> joint angles and per-sample segment lengths.
+% Joint angles and per-sample segment lengths from positions X = [xk yk xa ya].
 
 xk = X(:, 1); yk = X(:, 2); xa = X(:, 3); ya = X(:, 4);
 alpha = atan2(xk, -yk);

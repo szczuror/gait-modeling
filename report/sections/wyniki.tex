@@ -1,0 +1,166 @@
+\section{Wyniki eksperymentów}
+
+\subsection{Weryfikacja rozwiązania układu}
+
+Rozwiązanie zamknięte i rozwiązanie funkcją \texttt{ode45} pokrywają się w skali Rys.~\ref{fig:katy}. Kąt $\alpha$ zmienia się kosinusoidalnie od $-\amax$ do $\amax$, a $\beta$ ma w każdym cyklu dwa garby, zgodnie z p.~\ref{sec:zamkniete}.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.75\textwidth]{e1_angles.pdf}
+  \caption{Przebiegi kątów $\alpha$ i $\beta$ oraz funkcji pomocniczej $\gamma$ w dwóch cyklach chodu dla parametrów nominalnych: rozwiązanie zamknięte (linia) i rozwiązanie funkcją \texttt{ode45} z $\mathrm{RelTol} = \num{e-10}$ (znaczniki co 40.\ punkt).}
+  \label{fig:katy}
+\end{figure}
+
+Błąd rozwiązania numerycznego (Tabela~\ref{tab:ode}) maleje mniej więcej proporcjonalnie do RelTol. Przy domyślnej tolerancji $\mathrm{RelTol} = \num{e-3}$~\cite{ode45} błąd kąta $\beta$ wynosi ok.\ \ang{0.2}, czyli dużo w porównaniu z najmniejszymi rozważanymi poziomami szumu, dlatego dane syntetyczne generowaliśmy z $\mathrm{RelTol} = \num{e-10}$.
+
+\begin{table}[htb]
+  \centering
+  \caption{Maksymalny moduł różnicy między rozwiązaniem układu~\eqref{eq:model} funkcją \texttt{ode45} a rozwiązaniem zamkniętym w dwóch cyklach dla parametrów nominalnych, w zależności od tolerancji względnej ($\mathrm{AbsTol} = \mathrm{RelTol}/100$), oraz liczba kroków całkowania.}
+  \label{tab:ode}
+  \input{../results/tables/e1_ode_error}
+\end{table}
+
+Wyższy garb $\beta$ (\ang{31.93}) wypada w chwili $t = \qty{0.280}{s}$, gdy udo przemieszcza się do przodu, a niższy (\ang{11.46}) w chwili $t = \qty{0.834}{s}$. Największa wartość $\beta$ przekracza więc $\bmax = \ang{30}$, a stosunek wysokości garbów (2.79) jest w modelu stały. Na Rys.~\ref{fig:traj} kolano porusza się po łuku okręgu o promieniu $\lfem$, a kostka po zamkniętej krzywej.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{e1_trajectories.pdf}
+  \caption{Trajektorie środka stawu kolanowego i środka stawu skokowego w jednym cyklu chodu dla parametrów nominalnych oraz położenie kończyny w sześciu chwilach rozłożonych co $T/6$ od $t = 0$. Środek stawu biodrowego zaznaczyliśmy kwadratem.}
+  \label{fig:traj}
+\end{figure}
+
+\subsection{Test estymatora na danych bez szumu}
+
+Dla parametrów nominalnych (Tabela~\ref{tab:nominal}) etap A dał dokładne długości kości, ale błąd $\hat{f}$ rzędu \num{e-3}, bo siatka częstotliwości FFT ma skończoną gęstość, a okno obejmuje niecałkowitą liczbę cykli (4.75), co przesuwa pik widma; błąd ten przenosi się na $\hat{\beta}_\mathrm{max}$. Etap B zmniejszył wszystkie błędy do poziomu błędu rozwiązania numerycznego, z którego pochodzą dane (Tabela~\ref{tab:ode}). To samo zachodzi dla 50 losowych zestawów parametrów (Tabela~\ref{tab:losowe}): etap A daje punkt startowy z dokładnością rzędu 1\%, a po etapie B największy błąd względny wynosi \num{8.1e-10}. Żadna optymalizacja nie zakończyła się niepowodzeniem, a 50 estymacji trwało łącznie poniżej \qty{1}{s}.
+
+\begin{table}[htb]
+  \centering
+  \caption{Estymaty parametrów i moduły ich błędów względnych po etapach A i B dla danych bez szumu wygenerowanych dla parametrów nominalnych ($\fs = \qty{100}{Hz}$, czas obserwacji \qty{5}{s}).}
+  \label{tab:nominal}
+  \input{../results/tables/e2_nominal}
+\end{table}
+
+\begin{table}[htb]
+  \centering
+  \caption{Mediana i maksimum modułu błędu względnego estymat po etapach A i B dla 50 losowych zestawów parametrów i danych bez szumu. Błąd $\tau$ odnieśliśmy do okresu $T$.}
+  \label{tab:losowe}
+  \input{../results/tables/e2_random}
+\end{table}
+
+\subsection{Wpływ niepewności danych pomiarowych}
+\label{sec:wyn-szum}
+
+Żadna z \num{18000} optymalizacji nie zakończyła się niepowodzeniem. Po etapie B, dla wszystkich parametrów i typów szumu, zależność $r_j(\sigma)$ w skali logarytmicznej jest prostą o nachyleniu 1.00 (Rys.~\ref{fig:bledy}), czyli błąd jest proporcjonalny do $\sigma$. Najbardziej wrażliwy na szum jest $\bmax$, a po nim $\amax$, najmniej $f$ (Tabela~\ref{tab:typy}); dla szumu nieskorelowanego nawet przy $\sigma = \qty{5}{cm}$ żaden błąd nie przekracza \num{3e-2}. Szum jednostajny i z obserwacjami odstającymi dają takie same błędy jak gaussowski o tej samej wariancji, a szum AR(1) ok.\ 3.5--4 razy większe, bo jego kolejne próbki niosą mniej niezależnej informacji.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\textwidth]{e3_errors.pdf}
+  \caption{Względny błąd średniokwadratowy $r_j$ estymat parametrów (z $M = 500$ powtórzeń) w zależności od odchylenia standardowego szumu $\sigma$: etap B dla czterech typów szumu (linie ciągłe) i etap A dla szumu gaussowskiego (linia przerywana). Dla $\tau$ błąd odnieśliśmy do okresu $T$. Linie dla szumu gaussowskiego, jednostajnego i z obserwacjami odstającymi praktycznie się pokrywają.}
+  \label{fig:bledy}
+\end{figure}
+
+\begin{table}[htb]
+  \centering
+  \caption{Względny błąd średniokwadratowy $r_j$ estymat po etapie B dla różnych typów szumu o tym samym odchyleniu standardowym $\sigma = \qty{1}{cm}$ (z $M = 500$ powtórzeń) oraz liczba nieudanych optymalizacji.}
+  \label{tab:typy}
+  \adjustbox{max width=\textwidth}{\input{../results/tables/e3_types}}
+\end{table}
+
+Obciążenie etapu B jest pomijalne: np.\ przy $\sigma = \qty{2}{cm}$ średnia estymat $\amax$ wynosi \ang{18.0097} przy odchyleniu standardowym \ang{0.0968}. Etap A jest natomiast obciążony. Dla małych $\sigma$ błąd $\hat{f}_\mathrm{A}$ i $\hat{\tau}_\mathrm{A}$ wynika z siatki FFT, tak jak dla danych bez szumu. Wariancja ciągu $\alpha_n$ obejmuje wariancję szumu, który zmienia kąt o ok.\ $\varepsilon_n/\lfem$, więc $\hat{\alpha}_\mathrm{max,A} \approx \sqrt{\amax^2 + 2\sigma^2/\lfem^2}$; dla $\sigma = \qty{2}{cm}$ daje to \ang{18.554}, a symulacja \ang{18.559}. Składowa szumu prostopadła do kości wydłuża w średniej odległość między jej końcami, więc długości kości udowej (zaszumiony jeden koniec) i piszczelowej (oba końce) są zawyżone o ok.\ $\sigma^2/(2\lfem)$ i $\sigma^2/\ltib$; dla $\sigma = \qty{2}{cm}$ wzory dają \qty{0.056}{cm} i \qty{0.125}{cm}, a symulacja \qty{0.052}{cm} i \qty{0.135}{cm}. Etap B usuwa te obciążenia i daje mniejsze błędy niż etap A dla wszystkich parametrów (Rys.~\ref{fig:bledy}).
+
+RMSE trajektorii z modelu względem trajektorii prawdziwych (Rys.~\ref{fig:rmse}) jest proporcjonalne do $\sigma$ i dla szumu nieskorelowanego ok.\ 27 razy (kolano) i 16 razy (kostka) mniejsze niż RMSE samych danych zaszumionych, a dla szumu AR(1) ok.\ 7 i 4 razy. Model odtwarza więc ruch dokładniej niż surowe pomiary, bo wykorzystuje wszystkie próbki jednocześnie (Rys.~\ref{fig:przyklad}).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.8\textwidth]{e3_rmse.pdf}
+  \caption{RMSE trajektorii kolana ($\RMSE_\mathrm{k}$) i kostki ($\RMSE_\mathrm{a}$) wyznaczonych z modelu po etapie B względem trajektorii prawdziwych, uśrednione z $M = 500$ powtórzeń, w zależności od $\sigma$ dla czterech typów szumu. Linia kropkowana to RMSE samych danych zaszumionych.}
+  \label{fig:rmse}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\textwidth]{e3_example.pdf}
+  \caption{Przykładowe dopasowanie modelu do danych z szumem gaussowskim, $\sigma = \qty{1}{cm}$ (ziarno 1): dane zaszumione (punkty), trajektorie prawdziwe (linie ciągłe) i trajektorie wyznaczone z modelu po etapie B (linie przerywane).}
+  \label{fig:przyklad}
+\end{figure}
+
+\subsection{Estymacja na podstawie jednego cyklu chodu}
+
+Po etapie B błędy dla jednego cyklu są tego samego rzędu co dla \qty{5}{s} danych (Tabela~\ref{tab:cykl}); żadna z 800 optymalizacji nie zakończyła się niepowodzeniem. Błąd $f$ jest ok.\ 4.3 razy większy, bo czas obserwacji jest prawie 5 razy krótszy, a błędy większości pozostałych parametrów są mniejsze, bo jeden cykl ma dwa razy więcej próbek.
+
+\begin{table}[htb]
+  \centering
+  \caption{Względny błąd średniokwadratowy $r_j$ estymat po etapach A i B dla danych obejmujących \qty{5}{s} ($\fs = \qty{100}{Hz}$, 501 próbek) i jeden cykl chodu (1001 próbek), szum gaussowski, $\tau = T/2$ (z $M = 200$ powtórzeń). Dla $\tau$ błąd odnieśliśmy do okresu $T$.}
+  \label{tab:cykl}
+  \adjustbox{max width=\textwidth}{\input{../results/tables/e4_single_cycle}}
+\end{table}
+
+Etap A daje dla jednego cyklu błąd $\hat{f}$ ok.\ 13\% i $\hat{\beta}_\mathrm{max}$ ok.\ 16\%, niezależnie od $\sigma$. Jest to obciążenie metody: dla danych bez szumu błąd $\hat{f}_\mathrm{A}$ wynosi $+12.9\%$ dla $\tau \in \{0, T/2\}$ i $-16.1\%$ dla $\tau \in \{T/4, 3T/4\}$, a przy dwóch cyklach $3.8\%$. Przy jednym cyklu szerokość pików widma jest porównywalna z $f$, więc pik od częstotliwości $-f$ nakłada się na pik od $f$ i przesuwa jego maksimum zależnie od fazy, czyli od $\tau$ (przeciek widma). Mimo to etap B we wszystkich przypadkach doprowadził do poprawnych wartości (dla danych bez szumu największy błąd względny \num{5.7e-11}).
+
+\subsection{Dane rzeczywiste}
+\label{sec:wyn-dane}
+
+Podsumowanie danych zawiera Tabela~\ref{tab:dane}. Oprócz 38 cykli z brakami danych odrzuciliśmy 4 cykle, w których długość kości zmieniała się w obrębie cyklu o ok.\ \qty{40}{cm} (kryterium: zmiana ponad \qty{20}{cm}; w pozostałych cyklach nie przekroczyła \qty{10}{cm}). We wszystkich cyklach $\kappa = 1$, czyli współrzędne są już wyrażone w układzie związanym z kierunkiem chodu. Mediana $T_\mathrm{c}$ odpowiada częstotliwości ok.\ \qty{0.94}{Hz}, bliskiej wartości nominalnej.
+
+\begin{table}[htb]
+  \centering
+  \caption{Podsumowanie wykorzystanych danych rzeczywistych.}
+  \label{tab:dane}
+  \input{../results/tables/e5_data}
+\end{table}
+
+Odległości FEP--FEO i FEO--TIO są w cyklu prawie stałe (Tabela~\ref{tab:dlugosci}), co potwierdza, że punkty te leżą na końcach segmentów uda i podudzia. Rzuty na płaszczyznę strzałkową mają 99.8\% (udo) i 99.7\% (podudzie) długości w przestrzeni, więc założenie płaskiego ruchu jest uzasadnione. Długości kości nie są jednak stałe: zakres ich zmian w cyklu ma medianę \qty{1.4}{cm} i \qty{2.3}{cm}, a w ok.\ 1\% cykli przekracza \qty{6}{cm}. Duże zmiany powtarzały się u tych samych osób, więc wynikają raczej z przemieszczania się markerów względem kości niż z szumu, i model o stałych długościach nie może ich odtworzyć.
+
+\begin{table}[htb]
+  \centering
+  \caption{Długości kości udowej ($\lfem$, odległość FEP--FEO) i piszczelowej ($\ltib$, odległość FEO--TIO) w przestrzeni (3D) i po rzutowaniu na płaszczyznę strzałkową. Dla każdego cyklu obliczyliśmy medianę, odchylenie standardowe i zakres długości, a w tabeli podaliśmy ich mediany (i IQR) po 1647 cyklach.}
+  \label{tab:dlugosci}
+  \adjustbox{max width=\textwidth}{\input{../results/tables/e5_lengths}}
+\end{table}
+
+Kąt $\beta_n$ pokrywa się z kątem w stawie kolanowym z modelu Plug-in Gait (mediana średniej różnicy \ang{0.1}), a $\alpha_n$ różni się od kąta w stawie biodrowym o prawie stałe \ang{-8.0}, bo ten jest mierzony względem pochylonej do przodu miednicy~\cite{plugingait}, a $\alpha$ od pionu. Potwierdza to poprawność przetwarzania danych.
+
+\subsection{Dopasowanie modelu do danych rzeczywistych}
+\label{sec:wyn-fit}
+
+Dopasowanie modelu do 1647 cykli zajęło ok.\ \qty{70}{s}. W 6 cyklach optymalizacja osiągnęła limit iteracji (kod zakończenia 0) i te cykle pominęliśmy. Podsumowanie pozostałych 1641 dopasowań zawiera Tabela~\ref{tab:fit}, a przykłady Rys.~\ref{fig:fit-przyklady}.
+
+\begin{table}[htb]
+  \centering
+  \caption{Estymaty parametrów i miary dopasowania modelu do danych rzeczywistych. Dla każdej osoby obliczyliśmy medianę z jej cykli, a w tabeli podaliśmy medianę i IQR tych wartości dla 138 osób.}
+  \label{tab:fit}
+  \input{../results/tables/e6_summary}
+\end{table}
+
+Mediany RMSE (\qty{3.1}{cm} dla kolana i \qty{6.4}{cm} dla kostki) są wielokrotnie większe niż dla danych syntetycznych z szumem o $\sigma = \qty{1}{cm}$ i niż zmienność długości kości w cyklu, więc błędy dopasowania wynikają głównie z tego, że model nie odtwarza kształtu ruchu. Współrzędne poziome są odtworzone dobrze ($R^2 \approx 0.93$). Małe $R^2$ dla $\yk$ wynika z tego, że kolano porusza się w pionie tylko o kilka centymetrów. Kąt $\alpha$ model odtwarza dużo lepiej niż $\beta$ (mediany RMSE \ang{4.4} i \ang{11.0}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{e6_examples}
+  \caption{Dopasowanie modelu do danych rzeczywistych: (a, b) najlepsze (osoba 5, lewa kończyna, $\RMSE_\mathrm{k} = \qty{1.8}{cm}$, $\RMSE_\mathrm{a} = \qty{4.2}{cm}$), (c, d) medianowe (osoba 91, lewa kończyna, \qty{3.1}{cm} i \qty{6.3}{cm}) i (e, f) najgorsze (osoba 88, prawa kończyna, \qty{10.8}{cm} i \qty{10.9}{cm}). Po lewej kąty w funkcji czasu wyrażonego w procentach cyklu, po prawej trajektorie środków stawów (kwadrat to środek stawu biodrowego). Linie ciągłe to dane, przerywane to model.}
+  \label{fig:fit-przyklady}
+\end{figure}
+
+Estymaty $\amax$ i $f$ są bliskie wartościom z treści zadania, a estymaty długości kości odpowiadają odległościom między środkami stawów (Tabela~\ref{tab:dlugosci}). Estymaty $\bmax$ (mediana \ang{48.7}) są dużo większe od \ang{30}, bo wysokość garbów $\beta$ jest proporcjonalna do $\bmax/f$, a w danych duży garb $\beta$ ma wysokość \ang{58.5} (mediana). Dopasowany model ma wyższy garb o wysokości \ang{48.0}, czyli zaniża go o \ang{10.5}, bo większe $\bmax$ powiększałoby też mały garb, który w modelu wypada w niewłaściwym miejscu cyklu.
+
+Estymata $\hat{f}$ jest silnie skorelowana z $1/T_\mathrm{c}$ (współczynnik korelacji 0.82, Rys.~\ref{fig:fit-f}), ale systematycznie większa: mediana $\hat{f} T_\mathrm{c}$ wynosi 1.10. Parametr $f$ nie jest więc dokładnie częstotliwością cykli, tylko parametrem kształtu. W modelu udo przechodzi z wychylenia do tyłu do wychylenia do przodu i z powrotem w równych czasach $T/2$, a w danych pierwszy z tych ruchów trwa tylko 44\% cyklu (od 51.5\% do 95.7\% cyklu, mediany). Model z $\hat{T}/2 \approx 45\%$ cyklu odtwarza ten szybszy ruch, w którym przemieszczenia kostki są największe.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.5\textwidth]{e6_freq}
+  \caption{Estymata częstotliwości $\hat{f}$ w funkcji odwrotności zmierzonego czasu trwania cyklu $T_\mathrm{c}$ (1641 cykli).}
+  \label{fig:fit-f}
+\end{figure}
+
+Średnie przebiegi kątów i residua pokazaliśmy na Rys.~\ref{fig:fit-residua}. Chwila największego wychylenia uda do tyłu jest odtworzona dobrze (51.5\% cyklu w danych i 52.0\% w modelu, mediany). Model jest jednak symetryczny względem zera, a średni kąt $\alpha$ w cyklu wynosi w danych \ang{4.3} (mediana), dlatego residuum $\alpha$ jest dodatnie przez większą część cyklu.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.9\textwidth]{e6_residuals}
+  \caption{(a, b) Średnie po 1641 cyklach przebiegi kątów $\alpha$ i $\beta$ wyznaczonych z położeń (dane) i z dopasowanego modelu oraz (c, d) średnie residua kątów $\alpha - \alpha_\mathrm{m}$ i $\beta - \beta_\mathrm{m}$, gdzie indeks m oznacza model, z pasmem $\pm$ jednego odchylenia standardowego.}
+  \label{fig:fit-residua}
+\end{figure}
+
+Największe różnice dotyczą kąta $\beta$. Duży garb, przypadający na ruch uda do przodu, wypada w danych i w modelu w tej samej chwili (71.6\% cyklu), ale mały garb wypada w danych w 10.9\% cyklu, tuż po kontakcie pięty z podłożem, a w modelu dopiero w 28.2\%, bo położenie obu garbów jest sztywno powiązane z fazą $\alpha$. Średnie residuum $\beta$ osiąga przez to \ang{15.3} w 8.6\% cyklu i \ang{-10.5} w 31.2\% cyklu. Stosunek wysokości garbów wynosi w danych 3.23 (mediana, IQR 2.68--4.15), a w modelu jest stały i równy 2.79.
+
+W 17 cyklach trzech osób otrzymaliśmy $\hat{\beta}_\mathrm{max} < \ang{5}$, czyli model z prawie wyprostowanym kolanem (m.in.\ najgorsze dopasowanie na Rys.~\ref{fig:fit-przyklady}). Start z 40 punktów nie dał w żadnym z tych cykli mniejszej wartości $S$, więc nie jest to minimum lokalne: u tych osób garby $\beta$ w miejscach narzuconych przez model pogarszają dopasowanie bardziej niż ich brak.

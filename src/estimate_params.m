@@ -1,6 +1,7 @@
 function [p, pA, exitflag, out] = estimate_params(t, X)
-% Stage B: least-squares fit of the model positions (lsqnonlin), started from stage A.
-% Returns p = [f, alpha_max, beta_max, l_f, l_t, tau], stage A result pA, exitflag, output.
+% Stage B of the estimation, lsqnonlin fit of the model positions started from stage A.
+% Returns p = [f, alpha_max, beta_max, l_f, l_t, tau], the stage A result pA,
+% exitflag and output of lsqnonlin.
 
 t = t(:);
 pA = estimate_initial(t, X);
