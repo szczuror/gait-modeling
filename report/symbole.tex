@@ -50,7 +50,7 @@
   $e_{j,m}$ & błąd względny estymaty $j$-tego parametru w $m$-tym powtórzeniu\\
   $b_j$, $s_j$ & obciążenie i odchylenie standardowe błędu względnego $j$-tego parametru\\
   $r_j$ & względny błąd średniokwadratowy $j$-tego parametru\\
-  $\RMSE_\mathrm{k}$, $\RMSE_\mathrm{a}$ & RMSE trajektorii kolana i kostki z modelu względem trajektorii prawdziwych [cm]\\
+  $\RMSE_\mathrm{k}$, $\RMSE_\mathrm{a}$ & RMSE trajektorii kolana i kostki z modelu względem trajektorii prawdziwych (dane syntetyczne) lub zmierzonych (dane rzeczywiste) [cm]\\
   $\mathbf{v}$, $\boldsymbol{\varepsilon}$ & wektor łączący końce kości i jego zaburzenie szumem [cm]\\
   $\varepsilon_\parallel$, $\varepsilon_\perp$ & składowe szumu równoległa i prostopadła do kości [cm]\\[6pt]
   \multicolumn{2}{@{}l}{\textbf{Dane rzeczywiste}}\\[2pt]
@@ -59,6 +59,12 @@
   $\kappa$ & znak kierunku chodu w cyklu, $\kappa \in \{-1, 1\}$\\
   $T_\mathrm{c}$ & czas trwania cyklu chodu w danych [s]\\
   $k_\mathrm{start}$, $k_\mathrm{stop}$ & numery klatek nagrania z kontaktem pięty na początku i na końcu cyklu\\
+  $\hat{\pvec}$ & wektor estymat parametrów\\
+  $\alpha(t_n; \hat{\pvec})$ itd. & kąty obliczone z modelu dla estymat $\hat{\pvec}$\\
+  $\alpha_\mathrm{m}$, $\beta_\mathrm{m}$ & kąty obliczone z dopasowanego modelu (na rysunkach)\\
+  $\RMSE_\alpha$, $\RMSE_\beta$ & RMSE kątów z modelu względem kątów wyznaczonych z położeń [\si{\degree}]\\
+  $R^2$ & współczynnik determinacji, wzór~\eqref{eq:r2}\\
+  $w_n$, $\hat{w}_n$, $\bar{w}$ & zmierzona wartość jednej ze współrzędnych w $n$-tej próbce, jej wartość z modelu i średnia $w_n$ [cm]\\
 \end{longtable}
 
 \section*{Lista akronimów}
