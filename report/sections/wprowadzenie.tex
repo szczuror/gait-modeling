@@ -67,12 +67,17 @@ Kąt $\alpha$ jest więc kosinusoidą o okresie $T = 1/f$, równym czasowi trwan
   \theta(t) = \atantwo\!\left(\gamma(t), \frac{\alpha(t)}{\amax}\right) \bmod 2\pi = (\omega t + \pi) \bmod 2\pi .
   \label{eq:theta}
 \end{equation}
-Po podstawieniu~\eqref{eq:alpha} i~\eqref{eq:theta} prawa strona równania na $\beta$ zależy tylko od czasu, a jego rozwiązaniem spełniającym warunek $\beta(0) = 0$ jest
+Po podstawieniu~\eqref{eq:alpha} i~\eqref{eq:theta} prawa strona równania na $\beta$ zależy tylko od czasu:
 \begin{equation}
-  \beta(t) = \frac{2\bmax}{3\pi f}\, \theta(t) \sin^2(\omega t),
+  \frac{d\beta(t)}{dt} = \frac{4}{3}\bmax \bigl[\sin^2(\omega t) + 2\,\theta(t) \sin(\omega t) \cos(\omega t)\bigr],
+  \label{eq:dbeta}
+\end{equation}
+a rozwiązaniem tego równania spełniającym warunek $\beta(0) = 0$ jest
+\begin{equation}
+  \beta(t) = \frac{2\bmax}{3\pi f}\, \theta(t) \sin^2(\omega t).
   \label{eq:beta}
 \end{equation}
-co sprawdziliśmy przez zróżniczkowanie~\eqref{eq:beta} przy $d\theta/dt = \omega$. Funkcja $\theta$ skacze z $2\pi$ do $0$ w chwilach, w których $\sin(\omega t) = 0$, więc $\beta$ jest ciągła. Ze wzoru~\eqref{eq:beta} wynikają własności modelu wykorzystane dalej:
+Poza chwilami skoku $\theta$ zachodzi $d\theta/dt = \omega$, więc pochodna~\eqref{eq:beta} ma postać prawej strony~\eqref{eq:dbeta} ze współczynnikiem $2\bmax\omega/(3\pi f)$ zamiast $4\bmax/3$, a oba są równe, bo $2\omega/(3\pi f) = 4/3$. Funkcja $\theta$ skacze z $2\pi$ do $0$ w chwilach, w których $\sin(\omega t) = 0$, więc $\beta$ jest ciągła. Ze wzoru~\eqref{eq:beta} wynikają własności modelu wykorzystane dalej:
 \begin{itemize}
   \item $\beta \geq 0$ i $\beta = 0$ w chwilach $0$, $T/2$, $T$, \ldots, więc w każdym cyklu $\beta$ ma dwa garby; pierwszy, w którym $\theta \in (\pi, 2\pi)$, jest wyższy.
   \item Amplituda $\beta$ jest proporcjonalna do $\bmax/f$, więc $\bmax$ nie jest maksymalnym kątem zgięcia w stawie kolanowym; kształt przebiegu $\beta$ nie zależy od parametrów.
@@ -111,7 +116,7 @@ W etapie B zminimalizowaliśmy sumę kwadratów różnic między zmierzonymi po�
   \end{split}
   \label{eq:cost}
 \end{equation}
-gdzie $\xk(t_n; \pvec)$ itd.\ to położenia obliczone ze wzorów~\eqref{eq:knee}--\eqref{eq:ankle} i~\eqref{eq:alpha}--\eqref{eq:beta}. Do minimalizacji użyliśmy funkcji \texttt{lsqnonlin} z algorytmem \emph{trust-region-reflective} do nieliniowej MNK z ograniczeniami przedziałowymi~\cite{lsqnonlin}. Funkcja $S$ może mieć wiele minimów lokalnych względem $f$ i $\tau$, dlatego dobry punkt startowy z etapu A jest potrzebny.
+gdzie $\xk(t_n; \pvec)$ itd.\ to położenia obliczone ze wzorów~\eqref{eq:knee}--\eqref{eq:ankle} i~\eqref{eq:alpha}--\eqref{eq:beta}. Do minimalizacji użyliśmy funkcji \texttt{lsqnonlin} z algorytmem \emph{trust-region-reflective} do nieliniowej MNK z ograniczeniami przedziałowymi~\cite{lsqnonlin}. Jeśli błędy pomiaru są niezależne i mają jednakowy rozkład normalny, parametry minimalizujące $S(\pvec)$ są estymatami największej wiarygodności. Funkcja $S$ może mieć wiele minimów lokalnych względem $f$ i $\tau$, dlatego dobry punkt startowy z etapu A jest potrzebny.
 
 \paragraph{Metoda Monte Carlo i miary błędu.}
 Wpływ niepewności danych zbadaliśmy metodą Monte Carlo: dla danych syntetycznych o znanych parametrach $\pvec$ powtórzyliśmy estymację $M$ razy z różnymi realizacjami szumu. Błąd względny $j$-tego parametru w $m$-tym powtórzeniu wynosi $e_{j,m} = (\hat{p}_{j,m} - p_j)/p_j$, a dla $\tau$ liczyliśmy go cyklicznie względem okresu: $e_{6,m} = \bigl[(\hat{\tau}_m - \tau + T/2) \bmod T - T/2\bigr]/T$. Z $M$ powtórzeń obliczyliśmy obciążenie $b_j$ (średnią $e_{j,m}$), odchylenie standardowe $s_j$ oraz względny błąd średniokwadratowy $r_j = \sqrt{\frac{1}{M}\sum_{m} e_{j,m}^2}$. Jakość odtworzenia ruchu oceniliśmy przez RMSE położeń kolana z modelu względem położeń prawdziwych (bez szumu):

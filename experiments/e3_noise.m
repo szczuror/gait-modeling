@@ -110,7 +110,7 @@ for k = 1:nP
     title(names{k});
 end
 xlabel(tl, '$\sigma$ [cm]', 'Interpreter', 'latex');
-ylabel(tl, 'błąd względny (RMS z powtórzeń)', 'Interpreter', 'tex');
+ylabel(tl, '$r_j$', 'Interpreter', 'latex');
 lg = legend(h, [cellfun(@(s) ['etap B, ' s], typeLabels, 'UniformOutput', false), {'etap A, gaussowski'}], ...
     'Interpreter', 'tex', 'Orientation', 'horizontal', 'NumColumns', 3);
 lg.Layout.Tile = 'north';

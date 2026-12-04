@@ -2,7 +2,7 @@
 
 \subsection{Środowisko obliczeniowe i ustawienia ogólne}
 
-Obliczenia wykonaliśmy w środowisku MATLAB R2026b z pakietem Optimization Toolbox. Wszystkie rysunki i tabele odtwarza skrypt \texttt{run\_all}, a pełny listing programu zamieściliśmy na końcu sprawozdania. Wewnątrz programu kąty wyrażaliśmy w radianach, długości w centymetrach, a czas w sekundach; w sprawozdaniu kąty podajemy w stopniach. O ile nie zaznaczono inaczej, używaliśmy parametrów nominalnych i $\tau = 0$.
+Obliczenia wykonaliśmy w środowisku MATLAB R2026b z pakietem Optimization Toolbox. Wszystkie rysunki i tabele odtwarza skrypt \texttt{run\_all}, a pełny listing programu zamieściliśmy na końcu sprawozdania. Wewnątrz programu kąty wyrażaliśmy w radianach, długości w centymetrach, a czas w sekundach; w sprawozdaniu kąty podajemy w stopniach. O ile nie zaznaczyliśmy inaczej, używaliśmy parametrów nominalnych i $\tau = 0$.
 
 \subsection{Weryfikacja rozwiązania układu}
 \label{sec:met-weryfikacja}
@@ -38,7 +38,7 @@ Dla każdej pary (typ szumu, $\sigma$) obliczyliśmy, osobno dla etapów A i B, 
 \subsection{Estymacja na podstawie jednego cyklu chodu}
 \label{sec:met-cykl}
 
-Zapisy w danych rzeczywistych obejmują jeden cykl (1001 próbek), a dane syntetyczne z p.~\ref{sec:met-estymator} 4.75 cyklu (501 próbek). Porównaliśmy więc dokładność estymacji dla (a) \qty{5}{s} danych przy $\fs = \qty{100}{Hz}$ i (b) jednego cyklu z chwilami $t_n = (n - 1)T/1000$, $n = 1, \ldots, 1001$, w obu przypadkach z $\tau = T/2$, szumem gaussowskim o $\sigma \in \{0.5, 1\}$~cm i $M = 200$ powtórzeniami. Ponadto dla danych bez szumu z jednego cyklu wyznaczyliśmy błąd etapów A i B dla $\tau \in \{0, T/4, T/2, 3T/4\}$, a dla porównania błąd $\hat{f}_\mathrm{A}$ dla dwóch cykli (2001 próbek).
+Zapisy w danych rzeczywistych obejmują jeden cykl (1001 próbek), a dane syntetyczne z p.~\ref{sec:met-estymator} obejmują 4.75 cyklu (501 próbek). Porównaliśmy więc dokładność estymacji dla (a) \qty{5}{s} danych przy $\fs = \qty{100}{Hz}$ i (b) jednego cyklu z chwilami $t_n = (n - 1)T/1000$, $n = 1, \ldots, 1001$, w obu przypadkach z $\tau = T/2$, szumem gaussowskim o $\sigma \in \{0.5, 1\}$~cm i $M = 200$ powtórzeniami. Ponadto dla danych bez szumu z jednego cyklu wyznaczyliśmy błąd etapów A i B dla $\tau \in \{0, T/4, T/2, 3T/4\}$, a dla porównania błąd $\hat{f}_\mathrm{A}$ dla dwóch cykli (2001 próbek).
 
 \subsection{Przygotowanie danych rzeczywistych}
 \label{sec:met-dane}
