@@ -1,4 +1,4 @@
-% E1: model solution (closed form vs ode45), joint trajectories, ode45 error vs RelTol.
+% Model solution in closed form and by ode45, joint trajectories, ode45 error vs RelTol.
 
 fig_style;
 d = pi/180;

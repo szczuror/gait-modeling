@@ -1,5 +1,5 @@
-% E4: estimator on a single gait cycle with 1001 samples (as in real data) vs 5 s of data.
-% Gaussian noise, nominal parameters, the window starts in the middle of the model cycle.
+% Estimator on a single gait cycle with 1001 samples (as in real data) vs 5 s of data.
+% Gaussian noise, nominal parameters, window starting in the middle of the model cycle.
 
 d = pi/180;
 p = [0.95, 18*d, 30*d, 36, 32, 0];
@@ -24,7 +24,7 @@ for c = 1:nC
     X0 = synthetic_positions(p, t);
     for j = 1:nS
         for r = 1:R
-            rng(r);   % common random numbers across levels, as in E3
+            rng(r);   % common random numbers across levels, as in e3_noise
             Xn = add_noise(X0, 'gauss', sigmas(j));
             [pB, pA, flags(c, j, r)] = estimate_params(t, Xn);
             EA(c, j, r, :) = rel_err(pA, p);
@@ -32,7 +32,7 @@ for c = 1:nC
         end
     end
 end
-fprintf('E4: %d fits in %.0f s, failed (exitflag <= 0): %d\n', numel(flags), toc, sum(flags(:) <= 0));
+fprintf('%d fits in %.0f s, failed (exitflag <= 0): %d\n', numel(flags), toc, sum(flags(:) <= 0));
 
 rmsA = squeeze(sqrt(mean(EA.^2, 3)));   % [case, level, parameter]
 rmsB = squeeze(sqrt(mean(EB.^2, 3)));
@@ -81,7 +81,7 @@ e = [(q(1:5) - p(1:5))./p(1:5), (mod(q(6) - p(6) + T/2, T) - T/2)/T];
 end
 
 function s = sci(x)
-% siunitx scientific notation, exact zero written as 0.
+% Number in siunitx scientific notation, exact zero written as 0.
 if x == 0
     s = '0';
 else

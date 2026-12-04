@@ -1,5 +1,6 @@
-% E6 animation: real leg motion vs fitted model for the best, median and worst fit (as in E6).
-% Hip at the origin, data solid, model dashed. Needs results/cache/e6.mat from e6_real_fit.
+% Real leg motion vs the fitted model, animated for the best, median and worst fit.
+% Hip at the origin, data solid, model dashed.
+% Needs results/cache/e6.mat from e6_real_fit.
 
 root = fileparts(fileparts(which('estimate_params')));
 D = load(fullfile(root, 'data', 'processed', 'able_bodied_sagittal.mat'), 'X', 'T', 'tn', 'subj');

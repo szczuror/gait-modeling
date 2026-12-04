@@ -1,7 +1,7 @@
 function run_all()
-% Reproduce all figures and tables of the report (E1-E6).
-% Cached fits (results/cache) and the data extract (data/processed) are reused if present;
-% delete them for a full recomputation. e6_animation is interactive and saves nothing, so it is skipped.
+% Reproduce all figures and tables of the report.
+% Cached fits (results/cache) and the data extract (data/processed) are reused,
+% so delete them for a full recomputation. e6_animation saves nothing, so it is skipped.
 
 addpath(fileparts(fileparts(mfilename('fullpath'))));
 setup_paths;

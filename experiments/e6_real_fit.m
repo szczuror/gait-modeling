@@ -1,4 +1,4 @@
-% E6: model fit to real gait cycles (Van Criekinge et al. 2023), one fit per cycle.
+% Model fit to real gait cycles (Van Criekinge et al. 2023), one fit per cycle.
 % Fit quality, population distribution of the parameters and where the model fails.
 
 fig_style;
@@ -7,14 +7,14 @@ root = fileparts(fileparts(which('estimate_params')));
 D = load(fullfile(root, 'data', 'processed', 'able_bodied_sagittal.mat'), ...
     'X', 'T', 'tn', 'subj', 'side', 'nMissing', 'nCorrupt');
 N = numel(D.T);
-pc = 100*D.tn;   % % of the gait cycle
+pc = 100*D.tn;   % percent of the gait cycle
 
 %% Fits (cached)
 cacheDir = fullfile(root, 'results', 'cache');
 cacheFile = fullfile(cacheDir, 'e6.mat');
 if isfile(cacheFile)
     load(cacheFile, 'P', 'flags', 'Q');
-    fprintf('E6: fits loaded from %s\n', cacheFile);
+    fprintf('fits loaded from %s\n', cacheFile);
 else
     P = zeros(N, 6); flags = zeros(N, 1);
     Q = repmat(struct('rmse', [], 'r2', [], 'rmseKnee', [], 'rmseAnkle', [], ...
@@ -25,7 +25,7 @@ else
         [P(n, :), ~, flags(n)] = estimate_params(t, D.X(:, :, n));
         Q(n) = fit_quality(D.X(:, :, n), gait_positions(P(n, :), t));
     end
-    fprintf('E6: %d fits in %.0f s\n', N, toc);
+    fprintf('%d fits in %.0f s\n', N, toc);
     if ~isfolder(cacheDir), mkdir(cacheDir); end
     save(cacheFile, 'P', 'flags', 'Q');
 end
@@ -40,7 +40,7 @@ aD = aD/d; bD = bD/d; aM = aM/d; bM = bM/d;
 
 %% Fit measures
 ok = flags > 0;
-fprintf('E6: %d cycles, %d subjects, failed fits (exitflag <= 0): %d\n', ...
+fprintf('%d cycles, %d subjects, failed fits (exitflag <= 0): %d\n', ...
     N, numel(unique(D.subj)), sum(~ok));
 fT = P(:, 1).*D.T;
 fprintf('f*T_c: median %.3f, range %.3f-%.3f, corr(f, 1/T_c) %.3f\n', ...
@@ -98,7 +98,7 @@ fprintf('model beta zeros at %.1f %%, %.1f %%, %.1f %% of cycle (medians)\n', ..
 fprintf('corr(beta_max/f, max beta of data) %.3f, corr(beta_max, max beta of data) %.3f\n', ...
     corr1(P(ok, 3)./P(ok, 1), max(bD(:, ok))'), corr1(P(ok, 3), max(bD(:, ok))'));
 
-%% Degenerate fits (beta_max near 0): check with many starting points that they are global minima
+%% Degenerate fits (beta_max near 0) checked from many starting points
 deg = find(ok & P(:, 3) < 5*d)';
 fprintf('beta_max < 5 deg: %d cycles of subjects %s\n', numel(deg), mat2str(unique(D.subj(deg))'));
 opts = optimoptions('lsqnonlin', 'Algorithm', 'trust-region-reflective', 'FunctionTolerance', 1e-12, ...
@@ -237,10 +237,12 @@ fprintf('residual beta: largest |mean| %.1f deg at %.1f %%\n', ...
 fprintf('residual beta: min of mean %.1f deg at %.1f %%\n', min(mean(rB, 2)), pc(argmax(-mean(rB, 2))));
 
 function k = argmax(A)
+% Index of the maximum.
 [~, k] = max(A);
 end
 
 function k = argmin(A)
+% Index of the minimum.
 [~, k] = min(A);
 end
 
