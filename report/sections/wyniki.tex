@@ -52,6 +52,7 @@ W Tabeli~\ref{tab:losowe} przedstawiliśmy mediany i maksima modułów błędów
 \end{table}
 
 \subsection{Wpływ niepewności danych pomiarowych}
+\label{sec:wyn-szum}
 
 Żadna z \num{18000} optymalizacji nie zakończyła się niepowodzeniem. Na Rys.~\ref{fig:bledy} przedstawiliśmy względny błąd średniokwadratowy $r_j$ estymat w zależności od $\sigma$, a w Tabeli~\ref{tab:gauss} jego wartości po etapie B dla szumu gaussowskiego. Dla wszystkich parametrów i wszystkich typów szumu wykresy błędu etapu B w skali logarytmicznej są prostymi o nachyleniu 1.00, czyli błąd jest proporcjonalny do $\sigma$. Najbardziej wrażliwy na szum jest parametr $\bmax$, a po nim $\amax$. Przy $\sigma = \qty{1}{cm}$ ich względne błędy średniokwadratowe wynoszą \num{5.5e-3} i \num{2.7e-3}, a najmniejszy błąd ma $f$ (\num{2.6e-4}). Nawet przy $\sigma = \qty{5}{cm}$ żaden z tych błędów nie przekracza \num{2.7e-2}.
 
@@ -167,4 +168,54 @@ Przykładowy cykl, o czasie trwania równym medianie $T_\mathrm{c}$, pokazaliśm
   \label{fig:dane}
 \end{figure}
 
-% Model fit to real data is added with stage 6.
+\subsection{Dopasowanie modelu do danych rzeczywistych}
+\label{sec:wyn-fit}
+
+Dopasowanie modelu do 1647 cykli zajęło ok.\ \qty{70}{s}. W 6 cyklach funkcja \texttt{lsqnonlin} zakończyła działanie po osiągnięciu limitu iteracji (kod zakończenia 0), więc te cykle pominęliśmy, a pozostałe 1641 dopasowań zakończyło się poprawnie. Podsumowanie estymat i miar dopasowania zawiera Tabela~\ref{tab:fit}, a przykładowe dopasowania pokazaliśmy na Rys.~\ref{fig:fit-przyklady}.
+
+\begin{table}[htb]
+  \centering
+  \caption{Estymaty parametrów i miary dopasowania modelu do danych rzeczywistych. Dla każdej osoby obliczyliśmy medianę z jej cykli, a w tabeli podaliśmy medianę i IQR tych wartości dla 138 osób.}
+  \label{tab:fit}
+  \input{../results/tables/e6_summary}
+\end{table}
+
+Mediana RMSE wynosi \qty{3.1}{cm} dla kolana i \qty{6.4}{cm} dla kostki. Jest to wielokrotnie więcej niż RMSE trajektorii otrzymane dla danych syntetycznych z szumem o odchyleniu standardowym \qty{1}{cm} (p.~\ref{sec:wyn-szum}) i więcej niż zmienność długości kości w cyklu (Tabela~\ref{tab:dlugosci}). Błędy dopasowania wynikają więc głównie z tego, że model nie odtwarza kształtu ruchu, a nie z niedokładności danych. Współrzędne poziome są odtworzone dobrze ($R^2 \approx 0.93$ dla kolana i kostki). Współczynnik $R^2$ dla $\yk$ jest mały (0.44), bo środek stawu kolanowego porusza się w pionie tylko o kilka centymetrów, więc nawet niewielkie błędy są porównywalne ze zmiennością tej współrzędnej. Kąt w stawie biodrowym model odtwarza z medianą RMSE \ang{4.4}, a kąt w stawie kolanowym z medianą \ang{11.0}, czyli znacznie gorzej.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{e6_examples}
+  \caption{Dopasowanie modelu do danych rzeczywistych: (a, b) najlepsze (osoba 5, lewa kończyna, $\RMSE_\mathrm{k} = \qty{1.8}{cm}$, $\RMSE_\mathrm{a} = \qty{4.2}{cm}$), (c, d) medianowe (osoba 91, lewa kończyna, \qty{3.1}{cm} i \qty{6.3}{cm}) i (e, f) najgorsze (osoba 88, prawa kończyna, \qty{10.8}{cm} i \qty{10.9}{cm}). Po lewej kąty w funkcji czasu wyrażonego w procentach cyklu, po prawej trajektorie środków stawów (kwadrat to środek stawu biodrowego). Linie ciągłe to dane, przerywane to model.}
+  \label{fig:fit-przyklady}
+\end{figure}
+
+Rozkłady estymat w populacji pokazaliśmy na Rys.~\ref{fig:fit-parametry}. Estymaty $\amax$ (mediana \ang{19.2}) i $f$ (\qty{1.04}{Hz}) są bliskie wartościom z treści zadania. Estymaty długości kości (\qty{39.0}{cm} i \qty{38.7}{cm}) odpowiadają odległościom między środkami stawów w danych (Tabela~\ref{tab:dlugosci}), przy czym $\hat{l}_\mathrm{t}$ jest o ok.\ \qty{1.3}{cm} mniejsze od mediany długości rzutu odcinka FEO--TIO (\qty{40.0}{cm}). Estymaty $\bmax$ (mediana \ang{48.7}) są dużo większe od wartości \ang{30} z treści zadania. Wynika to z tego, że wysokość garbów $\beta$ jest w modelu proporcjonalna do $\bmax/f$ (p.~\ref{sec:zamkniete}): dla $\bmax = \ang{30}$ i $f = \qty{0.95}{Hz}$ wyższy garb ma \ang{31.9}, a w danych duży garb $\beta$ ma wysokość \ang{58.5} (mediana). Po przeskalowaniu wysokość wyższego garbu w modelu wynosi $\ang{31.9} \cdot (\ang{48.7}/\ang{30}) \cdot (0.95/1.04) \approx \ang{47}$, zgodnie z medianą \ang{48.0} otrzymaną z dopasowań. Model zaniża więc wysokość dużego garbu $\beta$ o ok.\ \ang{10}, bo jego wyższe $\bmax$ powiększałoby też mały garb, który w modelu wypada w niewłaściwym miejscu cyklu (opisujemy to dalej).
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\textwidth]{e6_params}
+  \caption{Rozkłady estymat parametrów modelu w populacji (mediany z cykli każdej ze 138 osób) i wartości z treści zadania.}
+  \label{fig:fit-parametry}
+\end{figure}
+
+Porównanie $\hat{f}$ z odwrotnością zmierzonego czasu trwania cyklu (Rys.~\ref{fig:fit-f}) pokazuje, że obie wielkości są silnie skorelowane (współczynnik korelacji 0.82), ale $\hat{f}$ jest systematycznie większe: mediana iloczynu $\hat{f} T_\mathrm{c}$ wynosi 1.10. Parametr $f$ nie jest więc dokładnie częstotliwością cykli chodu, tylko parametrem kształtu dopasowanego przebiegu. Prawdopodobną przyczyną jest symetria modelu: w modelu udo przechodzi od maksymalnego wychylenia do tyłu do maksymalnego wychylenia do przodu i z powrotem w równych czasach $T/2$. W danych pierwszy z tych ruchów, przypadający głównie na fazę wymachu, trwa tylko 44\% cyklu (od 51.5\% do 95.7\% cyklu, mediany), a drugi 56\%, zgodnie z tym, że faza wymachu jest krótsza od fazy podporu~\cite{perry}. Model z $\hat{T}/2 = 45\%$ cyklu odtwarza szybszy ruch w fazie wymachu, w której przemieszczenia kostki są największe.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.5\textwidth]{e6_freq}
+  \caption{Estymata częstotliwości $\hat{f}$ w funkcji odwrotności zmierzonego czasu trwania cyklu $T_\mathrm{c}$ (1641 cykli).}
+  \label{fig:fit-f}
+\end{figure}
+
+Średnie przebiegi kątów i residua pokazaliśmy na Rys.~\ref{fig:fit-residua}. Chwila największego wychylenia uda do tyłu jest odtworzona dobrze: w danych przypada na 51.5\% cyklu, a w modelu ($\hat{\tau}/T_\mathrm{c}$, po sprowadzeniu do okresu) na 52.0\% (mediany). Model jest jednak symetryczny względem zera, a średni kąt $\alpha$ w cyklu wynosi w danych \ang{4.3} (mediana, IQR od \ang{2.1} do \ang{6.7}). Dlatego residuum $\alpha$ jest dodatnie przez większą część cyklu, a największe (\ang{8.2}) jest w 76\% cyklu, gdy udo w danych szybciej przechodzi do przodu. Zakres zmian $\alpha$ w cyklu wynosi w danych \ang{43.7}, a w modelu $2\hat{\alpha}_\mathrm{max} = \ang{38.1}$ (mediany).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.9\textwidth]{e6_residuals}
+  \caption{(a, b) Średnie po 1641 cyklach przebiegi kątów $\alpha$ i $\beta$ wyznaczonych z położeń (dane) i z dopasowanego modelu oraz (c, d) średnie residua kątów $\alpha - \alpha_\mathrm{m}$ i $\beta - \beta_\mathrm{m}$, gdzie indeks m oznacza model, z pasmem $\pm$ jednego odchylenia standardowego.}
+  \label{fig:fit-residua}
+\end{figure}
+
+Największe różnice dotyczą kąta $\beta$. Duży garb $\beta$ w fazie wymachu wypada w danych i w modelu w tej samej chwili (71.6\% cyklu, mediany), ale model zaniża jego wysokość. Mały garb w fazie podporu wypada w danych w 10.9\% cyklu, a w modelu dopiero w 28.2\% cyklu, bo w modelu oba garby zajmują po połowie okresu, a ich położenie jest powiązane z fazą przebiegu $\alpha$. W efekcie średnie residuum $\beta$ osiąga \ang{15.3} w 8.6\% cyklu i ok.\ \ang{-10} w 30\% cyklu. Stosunek wysokości dużego garbu do małego wynosi w danych 3.23 (mediana, IQR od 2.68 do 4.15), a w modelu jest stały i równy 2.79. Staw kolanowy prostuje się w danych prawie całkowicie (mediana najmniejszej wartości $\beta$ w cyklu wynosi \ang{0.8}), podobnie jak w modelu, w którym $\beta = 0$ dwa razy w okresie. W danych następuje to jednak w 39.0\% i 95.9\% cyklu, a w modelu w 47.3\% i 92.8\% cyklu (mediany).
+
+W 17 cyklach trzech osób (o numerach 55, 63 i 88) otrzymaliśmy $\hat{\beta}_\mathrm{max} < \ang{5}$, w większości $\hat{\beta}_\mathrm{max} \approx 0$, czyli model z kolanem stale wyprostowanym. Nie jest to skutek utknięcia optymalizacji w minimum lokalnym: start z 40 różnych punktów nie dał w żadnym z tych cykli mniejszej wartości $S$. U tych osób garby $\beta$ umieszczone w miejscach narzuconych przez model pogarszają dopasowanie bardziej niż całkowite pominięcie zgięcia kolana. Najgorsze dopasowanie na Rys.~\ref{fig:fit-przyklady} jest jednym z takich cykli.
