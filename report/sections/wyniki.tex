@@ -20,7 +20,7 @@ Błąd rozwiązania numerycznego (Tabela~\ref{tab:ode}) maleje mniej więcej pro
   \input{../results/tables/e1_ode_error}
 \end{table}
 
-Wyższy garb $\beta$ (\ang{31.93}) wypada w chwili $t = \qty{0.280}{s}$, gdy udo przemieszcza się do przodu, a niższy (\ang{11.46}) w chwili $t = \qty{0.834}{s}$. Największa wartość $\beta$ przekracza więc $\bmax = \ang{30}$, a stosunek wysokości garbów (2.79) jest w modelu stały. Jeśli pierwszą połowę cyklu utożsamić z fazą wymachu, a drugą z fazą podporu, to w modelu obie trwają po 50\% cyklu, podczas gdy w chodzie rzeczywistym faza podporu trwa ok.\ 60\%, a faza wymachu ok.\ 40\% cyklu~\cite{perry}. Na Rys.~\ref{fig:traj} kolano porusza się po łuku okręgu o promieniu $\lfem$, a kostka po zamkniętej krzywej.
+Wyższy garb $\beta$ (\ang{31.93}) wypada w chwili $t = \qty{0.280}{s}$, gdy udo przemieszcza się do przodu, a niższy (\ang{11.46}) w chwili $t = \qty{0.834}{s}$. Największa wartość $\beta$ przekracza więc $\bmax = \ang{30}$, a stosunek wysokości garbów (2.79) jest w modelu stały. Na Rys.~\ref{fig:traj} kolano porusza się po łuku okręgu o promieniu $\lfem$, a kostka po zamkniętej krzywej.
 
 \begin{figure}[htb]
   \centering
@@ -143,7 +143,7 @@ Mediany RMSE (\qty{3.1}{cm} dla kolana i \qty{6.4}{cm} dla kostki) są wielokrot
 
 Estymaty $\amax$ i $f$ są bliskie wartościom z treści zadania, a estymaty długości kości odpowiadają odległościom między środkami stawów (Tabela~\ref{tab:dlugosci}). Estymaty $\bmax$ (mediana \ang{48.7}) są dużo większe od \ang{30}, bo wysokość garbów $\beta$ jest proporcjonalna do $\bmax/f$, a w danych duży garb $\beta$ ma wysokość \ang{58.5} (mediana). Dopasowany model ma wyższy garb o wysokości \ang{48.0}, czyli zaniża go o ok.\ \ang{10}, bo większe $\bmax$ powiększałoby też mały garb, który w modelu wypada w niewłaściwym miejscu cyklu.
 
-Estymata $\hat{f}$ jest silnie skorelowana z $1/T_\mathrm{c}$ (współczynnik korelacji 0.82, Rys.~\ref{fig:fit-f}), ale systematycznie większa: mediana $\hat{f} T_\mathrm{c}$ wynosi 1.10. Parametr $f$ nie jest więc dokładnie częstotliwością cykli, tylko parametrem kształtu. W modelu udo przechodzi z wychylenia do tyłu do wychylenia do przodu i z powrotem w równych czasach $T/2$, a w danych pierwszy z tych ruchów, przypadający głównie na fazę wymachu, trwa tylko 44\% cyklu~\cite{perry}. Model z $\hat{T}/2 \approx 45\%$ cyklu odtwarza ten szybszy ruch, w którym przemieszczenia kostki są największe.
+Estymata $\hat{f}$ jest silnie skorelowana z $1/T_\mathrm{c}$ (współczynnik korelacji 0.82, Rys.~\ref{fig:fit-f}), ale systematycznie większa: mediana $\hat{f} T_\mathrm{c}$ wynosi 1.10. Parametr $f$ nie jest więc dokładnie częstotliwością cykli, tylko parametrem kształtu. W modelu udo przechodzi z wychylenia do tyłu do wychylenia do przodu i z powrotem w równych czasach $T/2$, a w danych pierwszy z tych ruchów trwa tylko 44\% cyklu (od 51.5\% do 95.7\% cyklu, mediany). Model z $\hat{T}/2 \approx 45\%$ cyklu odtwarza ten szybszy ruch, w którym przemieszczenia kostki są największe.
 
 \begin{figure}[htb]
   \centering
