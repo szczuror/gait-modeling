@@ -131,4 +131,40 @@ Wyniki porównania danych z jednego cyklu i z \qty{5}{s} obserwacji zestawiliśm
 
 Etap A daje natomiast dla jednego cyklu błąd $\hat{f}$ ok.\ 13\% i błąd $\hat{\beta}_\mathrm{max}$ ok.\ 16\%, niezależnie od $\sigma$. Jest to obciążenie samej metody, a nie skutek szumu: dla danych bez szumu błąd $\hat{f}_\mathrm{A}$ wyniósł $+12.9\%$ dla $\tau \in \{0, T/2\}$ i $-16.1\%$ dla $\tau \in \{T/4, 3T/4\}$, przy dwóch cyklach spadł do $3.8\%$, a przy 4.75 cyklu wynosi $0.1\%$ (Tabela~\ref{tab:nominal}). Widmo kosinusoidy obserwowanej przez skończony czas ma wokół częstotliwości $f$ i $-f$ piki o szerokości rzędu odwrotności czasu obserwacji. Przy jednym cyklu ta szerokość jest porównywalna z $f$, więc pik od częstotliwości ujemnej nakłada się na pik od dodatniej i przesuwa jego maksimum w stronę zależną od fazy przebiegu, czyli od $\tau$ (przeciek widma). Błąd $\hat{f}$ przenosi się na $\hat{\beta}_\mathrm{max}$, bo przebieg $B$ jest obliczany dla $\hat{f}$. Mimo tak odległego punktu startowego etap B we wszystkich badanych przypadkach doprowadził do poprawnych wartości: dla danych bez szumu największy błąd względny wyniósł \num{5.7e-11}.
 
-% Real data results are added with stage 6.
+\subsection{Dane rzeczywiste}
+\label{sec:wyn-dane}
+
+Podsumowanie wykorzystanych danych zawiera Tabela~\ref{tab:dane}. Z 1689 zapisanych cykli odrzuciliśmy 38 z brakami danych i 4, w których długość kości obliczona z położeń środków stawów zmieniała się w obrębie cyklu o ok.\ \qty{40}{cm}, zawsze na początku albo na końcu cyklu. Takiej zmiany nie da się wyjaśnić ruchem kończyny, więc uznaliśmy te dane za uszkodzone. Kryterium odrzucenia była zmiana długości kości udowej lub piszczelowej w cyklu przekraczająca \qty{20}{cm}. W pozostałych cyklach ta zmiana nie przekroczyła \qty{10}{cm}. Do dalszej analizy zostało 1647 cykli. Mediana czasu trwania cyklu wynosi \qty{1.06}{s}, co odpowiada częstotliwości ok.\ \qty{0.94}{Hz}, bliskiej wartości nominalnej $f = \qty{0.95}{Hz}$ z treści zadania.
+
+\begin{table}[htb]
+  \centering
+  \caption{Podsumowanie wykorzystanych danych rzeczywistych.}
+  \label{tab:dane}
+  \input{../results/tables/e5_data}
+\end{table}
+
+We wszystkich zachowanych cyklach środek stawu biodrowego przesuwał się w kierunku rosnących wartości $X$, więc $\kappa = 1$, mimo że w 734 cyklach znacznik kierunku chodu zapisany w danych wskazywał kierunek przeciwny. Współrzędne w udostępnionych plikach są więc już wyrażone w układzie związanym z kierunkiem chodu.
+
+Długości kości obliczone z położeń punktów FEP, FEO i TIO zestawiliśmy w Tabeli~\ref{tab:dlugosci}. Mediany wynoszą \qty{38.8}{cm} dla kości udowej i \qty{40.1}{cm} dla piszczelowej, a odchylenie standardowe w cyklu ma medianę \qty{0.4}{cm} i \qty{0.7}{cm}. Odległości między punktami są więc prawie stałe, co potwierdza, że punkty te leżą na końcach tych samych segmentów kończyny. Proksymalny koniec segmentu podudzia (TIP) nie pokrywa się z punktem FEO: odległość między nimi ma medianę \qty{1.9}{cm} (od \qty{1.3}{cm} do \qty{2.6}{cm}), czyli model Plug-in Gait wyznacza dwa różne przybliżenia środka stawu kolanowego. Zgodnie z ustaleniem z prowadzącym za środek stawu kolanowego przyjęliśmy FEO, wspólny dla obu kości w modelu~\eqref{eq:model}.
+
+\begin{table}[htb]
+  \centering
+  \caption{Długości kości udowej ($\lfem$, odległość FEP--FEO) i piszczelowej ($\ltib$, odległość FEO--TIO) w przestrzeni (3D) i po rzutowaniu na płaszczyznę strzałkową. Dla każdego cyklu obliczyliśmy medianę, odchylenie standardowe i zakres długości, a w tabeli podaliśmy ich mediany (i IQR) po 1647 cyklach.}
+  \label{tab:dlugosci}
+  \adjustbox{max width=\textwidth}{\input{../results/tables/e5_lengths}}
+\end{table}
+
+Długości rzutów na płaszczyznę strzałkową stanowią (w medianie po wszystkich próbkach) 99.8\% długości kości udowej i 99.7\% długości kości piszczelowej, a ich zmienność w cyklu jest taka sama jak zmienność długości w przestrzeni. Ruch kończyny poza płaszczyzną strzałkową jest więc mały i założenie modelu płaskiego jest pod tym względem uzasadnione. Model zakłada jednak stałe długości kości, a w danych zakres zmian długości w cyklu ma medianę \qty{1.4}{cm} dla kości udowej i \qty{2.3}{cm} dla piszczelowej. W ok.\ 1\% cykli przekracza \qty{6}{cm}. Duże zmiany powtarzały się u tych samych osób w kolejnych cyklach i były największe w drugiej połowie cyklu, więc wynikają raczej z przemieszczania się markerów względem kości niż z szumu pomiarowego. Model nie może ich odtworzyć.
+
+Kąt $\beta$ wyznaczony z położeń wzorem~\eqref{eq:ik} praktycznie pokrywa się z kątem zgięcia w stawie kolanowym obliczonym przez model Plug-in Gait: mediana średniej różnicy wynosi \ang{0.1}, a mediana jej odchylenia standardowego w cyklu \ang{0.5}. Kąt $\alpha$ różni się od kąta zgięcia w stawie biodrowym z modelu Plug-in Gait o prawie stałą wartość (mediana średniej różnicy \ang{-8.0}, odchylenia standardowego \ang{0.8}). Wynika to z tego, że $\alpha$ mierzymy od pionu, a kąt w stawie biodrowym jest mierzony względem miednicy, która podczas chodu jest pochylona do przodu. Zgodność obu kątów potwierdza poprawność przetwarzania danych.
+
+Przykładowy cykl, o czasie trwania równym medianie $T_\mathrm{c}$, pokazaliśmy na Rys.~\ref{fig:dane}. Na początku cyklu, w chwili kontaktu pięty z podłożem, udo jest wychylone do przodu (mediana $\alpha$ po wszystkich cyklach wynosi \ang{22.8}), a największe wychylenie do tyłu przypada w okolicy połowy cyklu (mediana 51.5\% cyklu). Kąt $\beta$ ma, podobnie jak w modelu, dwa garby: mały w fazie podporu i duży w fazie wymachu (mediana maksimum \ang{58.4}). W przeciwieństwie do modelu przebieg $\alpha$ nie jest symetryczny względem zera, a duży garb $\beta$ zajmuje mniej niż połowę cyklu.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=\textwidth]{e5_example}
+  \caption{Przykładowy cykl chodu z danych rzeczywistych (osoba 1, lewa kończyna, $T_\mathrm{c} = \qty{1.06}{s}$): (a) współrzędne środków stawów kolanowego i skokowego względem środka stawu biodrowego, (b) kąty $\alpha$ i $\beta$ wyznaczone z położeń wzorem~\eqref{eq:ik}, (c) trajektorie środków stawów w płaszczyźnie strzałkowej.}
+  \label{fig:dane}
+\end{figure}
+
+% Model fit to real data is added with stage 6.

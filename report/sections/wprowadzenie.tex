@@ -135,4 +135,11 @@ Wpływ niepewności danych zbadaliśmy metodą Monte Carlo: dla danych syntetycz
 \end{equation}
 i analogicznie przez $\RMSE_\mathrm{a}$ dla kostki.
 
-% Real data methods (marker processing, R^2) are added with stages 5 and 6.
+\subsection{Dane rzeczywiste}
+\label{sec:dane}
+
+Przydatność modelu oceniliśmy na publicznym zbiorze danych chodu~\cite{vancriekinge, figshare}, z którego wykorzystaliśmy zapisy 138 zdrowych osób dorosłych w wieku od 21 do 86 lat. Osoby te chodziły po płaskim torze z wybraną przez siebie prędkością, a ruch rejestrowano optycznym systemem Vicon z częstotliwością \qty{100}{Hz}. Położenia środków stawów wyznaczono z położeń markerów przyklejonych do skóry za pomocą modelu Plug-in Gait, a przebiegi przefiltrowano filtrem Butterwortha o częstotliwości granicznej \qty{10}{Hz}~\cite{vancriekinge}. Każdy zapis obejmuje jeden cykl chodu, od kontaktu pięty z podłożem do następnego kontaktu tej samej pięty, i jest znormalizowany w czasie do 1001 próbek, odpowiadających 0\%, 0.1\%, \ldots, 100\% cyklu. Współrzędne podano w milimetrach w układzie laboratorium, w którym oś $X$ jest skierowana wzdłuż toru chodu, oś $Y$ w poprzek toru, a oś $Z$ pionowo~\cite{vancriekinge}. Chwile kontaktu pięty z podłożem podano w numerach klatek nagrania, co pozwala wyznaczyć rzeczywisty czas trwania cyklu.
+
+Z danych wykorzystaliśmy trzy punkty każdej kończyny: środek stawu biodrowego (punkt FEP, proksymalny koniec segmentu uda w modelu Plug-in Gait), środek stawu kolanowego (FEO, dystalny koniec segmentu uda) i środek stawu skokowego (TIO, dystalny koniec segmentu podudzia). Znaczenie tych punktów potwierdził prowadzący zajęcia, a my sprawdziliśmy je, obliczając odległości między nimi (p.~\ref{sec:wyn-dane}).
+
+% R^2 and the fitting methods for real data are added with stage 6.
