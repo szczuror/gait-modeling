@@ -52,7 +52,13 @@
   $r_j$ & względny błąd średniokwadratowy $j$-tego parametru\\
   $\RMSE_\mathrm{k}$, $\RMSE_\mathrm{a}$ & RMSE trajektorii kolana i kostki z modelu względem trajektorii prawdziwych [cm]\\
   $\mathbf{v}$, $\boldsymbol{\varepsilon}$ & wektor łączący końce kości i jego zaburzenie szumem [cm]\\
-  $\varepsilon_\parallel$, $\varepsilon_\perp$ & składowe szumu równoległa i prostopadła do kości [cm]\\
+  $\varepsilon_\parallel$, $\varepsilon_\perp$ & składowe szumu równoległa i prostopadła do kości [cm]\\[6pt]
+  \multicolumn{2}{@{}l}{\textbf{Dane rzeczywiste}}\\[2pt]
+  $X$, $Y$, $Z$ & współrzędne w układzie laboratorium: wzdłuż toru chodu, w poprzek toru i w pionie [mm]\\
+  $X_{\mathrm{FEO},n}$ itd. & współrzędna $X$ punktu FEO w $n$-tej próbce [mm]\\
+  $\kappa$ & znak kierunku chodu w cyklu, $\kappa \in \{-1, 1\}$\\
+  $T_\mathrm{c}$ & czas trwania cyklu chodu w danych [s]\\
+  $k_\mathrm{start}$, $k_\mathrm{stop}$ & numery klatek nagrania z kontaktem pięty na początku i na końcu cyklu\\
 \end{longtable}
 
 \section*{Lista akronimów}
@@ -60,8 +66,11 @@
 \begin{longtable}{@{}p{3.2cm}p{12.2cm}@{}}
   AR(1) & proces autoregresyjny rzędu pierwszego\\
   DFT & dyskretna transformacja Fouriera\\
+  FEO, FEP & dystalny i proksymalny koniec segmentu uda w modelu Plug-in Gait (środek stawu kolanowego i biodrowego)\\
   FFT & szybka transformacja Fouriera (algorytm obliczania DFT)\\
+  IQR & rozstęp ćwiartkowy (przedział od pierwszego do trzeciego kwartyla)\\
   MNK & metoda najmniejszych kwadratów\\
   RMS & pierwiastek ze średniej kwadratów\\
   RMSE & pierwiastek błędu średniokwadratowego\\
+  TIO, TIP & dystalny i proksymalny koniec segmentu podudzia w modelu Plug-in Gait\\
 \end{longtable}
