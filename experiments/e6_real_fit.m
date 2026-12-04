@@ -234,6 +234,7 @@ fprintf('residual alpha: mean %.1f deg, largest |mean| %.1f deg at %.1f %%\n', .
     mean(rA, 'all'), max(abs(mean(rA, 2))), pc(argmax(abs(mean(rA, 2)))));
 fprintf('residual beta: largest |mean| %.1f deg at %.1f %%\n', ...
     max(abs(mean(rB, 2))), pc(argmax(abs(mean(rB, 2)))));
+fprintf('residual beta: min of mean %.1f deg at %.1f %%\n', min(mean(rB, 2)), pc(argmax(-mean(rB, 2))));
 
 function k = argmax(A)
 [~, k] = max(A);

@@ -52,6 +52,8 @@
 
 \begin{document}
 
+% Title page and TOC both have page number 1, no duplicate hyperref anchor
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \centering
   {\large Politechnika Warszawska\\Wydział Matematyki i Nauk Informacyjnych\par}
@@ -68,6 +70,7 @@
   \vspace{3cm}
   {\large Warszawa, 4 grudnia 2026\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \tableofcontents
 \clearpage
