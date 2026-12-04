@@ -1,4 +1,4 @@
-% E2: estimator on noise-free ode45 data (nominal parameters and random sets).
+% Estimator test on noise-free ode45 data, nominal parameters and random parameter sets.
 
 d = pi/180;
 t = (0:0.01:5)';   % fs = 100 Hz, 5 s
@@ -57,7 +57,7 @@ fprintf('  max rel. err. B: %s\n', sprintf('%.2e ', max(EB)));
 fprintf('  median rel. err. A: %s\n', sprintf('%.2e ', median(EA)));
 
 function s = sci(x)
-% siunitx scientific notation, exact zero written as 0.
+% Number in siunitx scientific notation, exact zero written as 0.
 if x == 0
     s = '0';
 else

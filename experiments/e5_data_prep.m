@@ -1,4 +1,4 @@
-% E5: real gait data (Van Criekinge et al. 2023), extraction of sagittal knee and ankle
+% Real gait data (Van Criekinge et al. 2023), extraction of sagittal knee and ankle
 % positions relative to the hip, data summary and an example cycle.
 
 fig_style;
@@ -10,12 +10,14 @@ outFile = fullfile(root, 'data', 'processed', 'able_bodied_sagittal.mat');
 if ~isfile(outFile)
     tic;
     load(rawFile, 'Sub');
-    fprintf('E5: raw data loaded in %.0f s\n', toc);
+    fprintf('raw data loaded in %.0f s\n', toc);
 
     sides = 'LR';
-    fields = {'LsideSegm_LsideData', 'RsideSegm_RsideData'};   % left leg from left steps etc.
-    maxJump = 20;   % [cm] larger within-cycle change of a 3D segment length means corrupt data
-    C = {};         % one row per (subject, side)
+    % left leg from left steps, right leg from right steps
+    fields = {'LsideSegm_LsideData', 'RsideSegm_RsideData'};
+    % within-cycle change of a 3D segment length above maxJump [cm] means corrupt data
+    maxJump = 20;
+    C = {};   % one row per (subject, side)
     nMissing = [0 0]; nCorrupt = [0 0];
     for i = 1:numel(Sub)
         ev = Sub(i).events; mc = Sub(i).meas_char; sc = Sub(i).sub_char;
@@ -28,7 +30,7 @@ if ~isfile(outFile)
             assert(numel(icStart) == numel(ok) && numel(dirFlag) == numel(ok), ...
                 'events do not match steps');
 
-            % 3D segment lengths as used by the model and distance between the two knee centres
+            % 3D segment lengths and the distance between the two knee centres
             d3 = @(a, b) sqrt((seg.(a).x - seg.(b).x).^2 + (seg.(a).y - seg.(b).y).^2 + ...
                 (seg.(a).z - seg.(b).z).^2)/10;
             lf3 = d3('FEP', 'FEO'); lt3 = d3('FEO', 'TIO'); dKnee = d3('FEO', 'TIP');
@@ -57,7 +59,7 @@ if ~isfile(outFile)
     if ~isfolder(fileparts(outFile)), mkdir(fileparts(outFile)); end
     save(outFile, 'X', 'T', 'tn', 'subj', 'side', 'age', 'legLength', 'hipAngle', 'kneeAngle', ...
         'lf3', 'lt3', 'dKnee', 'dirSign', 'dirFlag', 'nMissing', 'nCorrupt', 'maxJump');
-    fprintf('E5: extract saved to %s (%.0f s)\n', outFile, toc);
+    fprintf('extract saved to %s (%.0f s)\n', outFile, toc);
 end
 load(outFile);
 
@@ -65,7 +67,7 @@ load(outFile);
 d = pi/180;
 N = numel(T);
 nL = sum(side == 'L'); nR = sum(side == 'R');
-fprintf(['E5: %d subjects, %d cycles (L %d, R %d), rejected: missing values L %d, R %d, ' ...
+fprintf(['%d subjects, %d cycles (L %d, R %d), rejected: missing values L %d, R %d, ' ...
     'length jump > %g cm L %d, R %d\n'], numel(unique(subj)), N, nL, nR, nMissing, maxJump, nCorrupt);
 fprintf('Age %g-%g years\n', min(age), max(age));
 fprintf('T: median %.3f s, IQR %.3f-%.3f, range %.3f-%.3f s\n', median(T), prctile(T, 25), ...
@@ -74,7 +76,7 @@ fprintf('Hip moves forward in all cycles: %d, Direction flag = +1 in %d of %d cy
     all(dirSign > 0), sum(dirFlag > 0), N);
 fprintf('|FEO - TIP|: median %.2f cm, range %.2f-%.2f cm\n', median(dKnee), min(dKnee), max(dKnee));
 
-% Segment lengths: 3D vs projected on the sagittal plane, per sample
+% segment lengths, 3D vs projected on the sagittal plane, per sample
 lf2 = squeeze(hypot(X(:, 1, :), X(:, 2, :)));
 lt2 = squeeze(hypot(X(:, 1, :) - X(:, 3, :), X(:, 2, :) - X(:, 4, :)));
 L = {lf3, lf2, lt3, lt2};
@@ -91,7 +93,7 @@ end
 fprintf('projected / 3D length, median over samples: l_f %.4f, l_t %.4f\n', ...
     median(lf2./lf3, 'all'), median(lt2./lt3, 'all'));
 
-% Angles from positions vs Vicon angles
+% angles from positions vs Vicon angles
 alpha = zeros(size(lf2)); beta = alpha;
 for n = 1:N
     [alpha(:, n), beta(:, n)] = inverse_kinematics(X(:, :, n));
@@ -163,5 +165,6 @@ title('(c)');
 save_fig(fig, 'e5_example');
 
 function k = argmin(A)
+% Index of the minimum.
 [~, k] = min(A);
 end

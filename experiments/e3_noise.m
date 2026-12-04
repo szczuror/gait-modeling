@@ -1,10 +1,10 @@
-% E3: estimator sensitivity to measurement noise (Monte Carlo).
-% Noise of several types and levels is added to ode45 positions (nominal parameters from E2).
-% Each (type, level) pair is estimated R times; bias, std and relative RMSE are averaged.
+% Sensitivity of the estimator to measurement noise (Monte Carlo).
+% Noise of several types and levels is added to ode45 positions (nominal parameters).
+% Each (type, level) pair is estimated R times to get bias, std and relative RMSE.
 
 fig_style;
 d = pi/180;
-t = (0:0.01:5)';                       % fs = 100 Hz, 5 s (as in E2)
+t = (0:0.01:5)';                       % fs = 100 Hz, 5 s (as in e2_synthetic_check)
 p = [0.95, 18*d, 30*d, 36, 32, 0];     % nominal parameters
 T = 1/p(1);
 X0 = synthetic_positions(p, t);        % noise-free data
@@ -13,8 +13,8 @@ types = {'gauss', 'uniform', 'ar1', 'outliers'};
 typeLabels = {'gaussowski', 'jednostajny', 'skorelowany AR(1)', 'z obserwacjami odstającymi'};
 sigmas = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5];   % noise std [cm]
 R = 500;                                               % repetitions per (type, level)
-sigmaRef = 1;                                          % level for the box plot and example
-sigmaTab = [0.1, 0.5, 2];                              % levels for the mean +- std table
+sigmaRef = 1;                                          % level for box plot and example
+sigmaTab = [0.1, 0.5, 2];                              % levels for mean +- std table
 
 names = {'$f$', '$\alpha_\mathrm{max}$', '$\beta_\mathrm{max}$', ...
     '$l_\mathrm{f}$', '$l_\mathrm{t}$', '$\tau$'};
@@ -32,9 +32,9 @@ end
 
 if useCache
     EA = S.EA; EB = S.EB; flags = S.flags; rmseK = S.rmseK; rmseA = S.rmseA;
-    fprintf('E3: results loaded from %s\n', cacheFile);
+    fprintf('results loaded from %s\n', cacheFile);
 else
-    % EA, EB: signed relative errors (stages A and B), size [type, level, repetition, parameter]
+    % signed relative errors of stages A and B, [type, level, repetition, parameter]
     % tau error is circular, relative to T
     EA = zeros(nT, nS, R, nP); EB = EA;
     flags = zeros(nT, nS, R);
@@ -43,7 +43,7 @@ else
     for i = 1:nT
         for j = 1:nS
             for r = 1:R
-                % common random numbers: repetition r uses the same base draw at every level
+                % common random numbers, repetition r uses the same draw at every level
                 rng(r);
                 Xn = add_noise(X0, types{i}, sigmas(j));
                 [pB, pA, flags(i, j, r)] = estimate_params(t, Xn);
@@ -54,7 +54,7 @@ else
                 rmseA(i, j, r) = q.rmseAnkle;
             end
         end
-        fprintf('E3: %-10s noise done (%.0f s)\n', types{i}, toc);
+        fprintf('%-10s noise done (%.0f s)\n', types{i}, toc);
     end
     if ~isfolder(cacheDir), mkdir(cacheDir); end
     save(cacheFile, 'cfg', 'EA', 'EB', 'flags', 'rmseK', 'rmseA');
@@ -69,7 +69,7 @@ stdA = squeeze(std(EA, 0, 3));
 stdB = squeeze(std(EB, 0, 3));
 jRef = find(sigmas == sigmaRef, 1);
 
-fprintf('E3: failed fits (exitflag <= 0): %d of %d\n', sum(flags(:) <= 0), numel(flags));
+fprintf('failed fits (exitflag <= 0): %d of %d\n', sum(flags(:) <= 0), numel(flags));
 for i = 1:nT
     fprintf('Noise %s (relative RMSE, bias, std):\n', types{i});
     for j = 1:nS
@@ -86,7 +86,7 @@ for i = 1:nT
     fprintf('  log-log slope B: %s\n', sprintf('%.2f ', slopeB));
 end
 
-% Stage A length bias vs expected sigma^2/(2l) for l_f (knee only noisy)
+% stage A length bias vs expected sigma^2/(2l) for l_f (knee only noisy)
 % and sigma^2/l_t for l_t (both ends noisy), Gaussian noise
 fprintf('Stage A length bias [cm] (gauss), measured vs expected:\n');
 for j = 1:nS
@@ -220,13 +220,14 @@ e = [(q(1:5) - p(1:5))./p(1:5), (mod(q(6) - p(6) + T/2, T) - T/2)/T];
 end
 
 function Q = estimates(E, p)
-% Estimates from signed relative errors E (rows = repetitions), tau unwrapped around p(6).
+% Estimates from signed relative errors E (rows are repetitions),
+% tau unwrapped around p(6).
 T = 1/p(1);
 Q = [p(1:5).*(1 + E(:, 1:5)), p(6) + E(:, 6)*T];
 end
 
 function s = sci(x)
-% siunitx scientific notation, exact zero written as 0.
+% Number in siunitx scientific notation, exact zero written as 0.
 if x == 0
     s = '0';
 else

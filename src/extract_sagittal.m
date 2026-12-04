@@ -1,9 +1,9 @@
 function [X, T, ok] = extract_sagittal(seg, icStart, icStop, fps)
 % Sagittal knee and ankle positions relative to the hip from Plug-in Gait joint centres.
-% seg: step data of one side (fields FEP hip, FEO knee, TIO ankle with .x .y .z,
-% each 1001 x K in mm). icStart, icStop: initial contacts [frames], fps: frame rate [Hz].
-% X: 1001 x 4 x K, [xk yk xa ya] in cm (x forward, y up), T: K x 1 cycle durations [s],
-% ok: K x 1, true for steps without missing values.
+% seg holds the steps of one side (FEP hip, FEO knee, TIO ankle with .x .y .z,
+% 1001 x K in mm), icStart and icStop are the initial contacts [frames] and fps is
+% the frame rate [Hz]. X is 1001 x 4 x K with [xk yk xa ya] in cm (x forward, y up),
+% T holds the K cycle durations [s] and ok is true for steps without missing values.
 
 hip = seg.FEP; knee = seg.FEO; ankle = seg.TIO;
 K = size(hip.x, 2);

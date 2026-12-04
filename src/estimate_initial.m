@@ -1,6 +1,6 @@
 function p0 = estimate_initial(t, X)
-% Stage A: explicit formulas for p0 = [f, alpha_max, beta_max, l_f, l_t, tau].
-% t must be uniformly sampled.
+% Stage A of the estimation, explicit formulas for the parameter vector
+% p0 = [f, alpha_max, beta_max, l_f, l_t, tau]. t must be uniformly sampled.
 
 t = t(:);
 [alpha, beta, lfs, lts] = inverse_kinematics(X);
