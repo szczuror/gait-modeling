@@ -15,6 +15,7 @@ alpha = Y(:, 1); beta = Y(:, 2); gamma = Y(:, 3);
 end
 
 function dy = rhs(y, f, amax, bmax)
+% Right-hand side of system (1).
 a = y(1); g = y(3);
 th = mod(atan2(g, a/amax), 2*pi);
 dy = [-2*pi*f*amax*g;
