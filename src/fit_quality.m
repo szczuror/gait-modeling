@@ -1,7 +1,7 @@
 function q = fit_quality(X, Xhat)
 % Fit measures for positions X = [xk yk xa ya] (data) vs Xhat (model).
-% Per coordinate: rmse and r2. Knee and ankle distance: rmseKnee, rmseAnkle [cm].
-% Joint angles: rmseAlpha, rmseBeta [rad].
+% Returns rmse and r2 per coordinate, rmseKnee and rmseAnkle [cm] for the knee
+% and ankle positions and rmseAlpha, rmseBeta [rad] for the joint angles.
 
 E = Xhat - X;
 q.rmse = sqrt(mean(E.^2, 1));

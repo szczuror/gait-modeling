@@ -1,0 +1,140 @@
+\section{Wprowadzenie}
+
+\subsection{Tematyka zadania i model chodu}
+
+Celem zadania projektowego było opracowanie programu, który na podstawie zmierzonych położeń środka stawu kolanowego i środka stawu skokowego wyznacza parametry prostego modelu ruchu kończyny dolnej podczas chodu, sprawdzenie tego programu na danych syntetycznych, zbadanie wpływu niepewności danych pomiarowych na dokładność estymat oraz ocena przydatności modelu do opisu chodu zdrowych osób dorosłych na podstawie publicznie dostępnego zbioru danych~\cite{zadanie}.
+
+Model ma postać układu równań różniczkowych zwyczajnych~\cite{zadanie}:
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \frac{d\alpha(t)}{dt} &= -2\pi f \amax\, \gamma(t)\\
+    \frac{d\beta(t)}{dt} &= \tfrac{4}{3}\bigl[\gamma(t)\bigr]^2 \bmax + \tfrac{8}{3}\,\gamma(t)\,\alpha(t)\,\frac{\bmax}{\amax}\left[\atantwo\!\left(\gamma(t), \frac{\alpha(t)}{\amax}\right) \bmod 2\pi\right]\\
+    \frac{d\gamma(t)}{dt} &= \frac{2\pi f}{\amax}\,\alpha(t)
+  \end{aligned}
+  \right.
+  \label{eq:model}
+\end{equation}
+gdzie $t$ oznacza czas, $\alpha(t)$ kąt zgięcia w stawie biodrowym, $\beta(t)$ kąt zgięcia w stawie kolanowym, a $\gamma(t)$ funkcję pomocniczą, która nie reprezentuje żadnej wielkości fizycznej. Parametr $f$ to kadencja, a $\amax$ i $\bmax$ to parametry związane z zakresami kątów zgięcia w stawie biodrowym i kolanowym. Funkcja $\atantwo(y, x) \in [-\pi, \pi]$ to dwuargumentowa funkcja arcus tangens, a $\bmod$ oznacza operację modulo, dla której $\atantwo(y, x) \bmod 2\pi \in [0, 2\pi]$.
+
+Przyjmując, że środek stawu biodrowego leży w punkcie $(0, 0)$, położenie środka stawu kolanowego $(\xk, \yk)$ i środka stawu skokowego $(\xa, \ya)$ wyznacza się z kątów $\alpha$ i $\beta$ następująco~\cite{zadanie}:
+\begin{align}
+  \xk(t) &= \lfem \sin\alpha(t), & \yk(t) &= -\lfem \cos\alpha(t), \label{eq:knee}\\
+  \xa(t) &= \xk(t) - \ltib \sin\bigl(\beta(t) - \alpha(t)\bigr), & \ya(t) &= \yk(t) - \ltib \cos\bigl(\beta(t) - \alpha(t)\bigr), \label{eq:ankle}
+\end{align}
+gdzie $\lfem$ oznacza długość kości udowej, a $\ltib$ długość kości piszczelowej. Współrzędne $\xk$ i $\xa$ opisują położenie wzdłuż kierunku chodu, a $\yk$ i $\ya$ wzdłuż kierunku pionowego (Rys.~\ref{fig:schemat}).
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[scale=0.85, >=Stealth]
+    \def\lf{3.6}
+    \def\lt{3.2}
+    \def\aa{20}
+    \def\bb{50}
+    \path (0,0) ++({-90+\aa}:\lf) coordinate (K);
+    \path (K) ++({-90-(\bb-\aa)}:\lt) coordinate (A);
+    \draw[->] (-2.5,0) -- (3.0,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.3) node[above] {$y$};
+    \node[below, font=\small] at (2.3,0) {kierunek chodu};
+    \draw[dashed] (0,0) -- (0,-2.8);
+    \draw[dashed] (K) -- ++({-90+\aa}:1.9);
+    \draw[very thick] (0,0) -- node[right=2pt] {$\lfem$} (K);
+    \draw[very thick] (K) -- node[left=2pt] {$\ltib$} (A);
+    \draw (0,-1.5) arc[start angle=-90, end angle={-90+\aa}, radius=1.5];
+    \path (0,0) ++({-90+\aa/2}:1.9) node {$\alpha$};
+    \draw (K) ++({-90-(\bb-\aa)}:1.2) arc[start angle={-90-(\bb-\aa)}, end angle={-90+\aa}, radius=1.2];
+    \path (K) ++({-90+\aa-\bb/2}:1.55) node {$\beta$};
+    \fill (0,0) circle (2.2pt) node[above left] {$(0, 0)$};
+    \filldraw[fill=white] (K) circle (2.2pt) node[right=3pt] {$(\xk, \yk)$};
+    \filldraw[fill=white] (A) circle (2.2pt) node[left=3pt] {$(\xa, \ya)$};
+  \end{tikzpicture}
+  \caption{Kończyna dolna w modelu~\eqref{eq:model}--\eqref{eq:ankle}: środek stawu biodrowego w punkcie $(0, 0)$, kąt $\alpha$ mierzony od pionu, kąt $\beta$ między przedłużeniem kości udowej a kością piszczelową (rysunek własny na podstawie~\cite{zadanie}).}
+  \label{fig:schemat}
+\end{figure}
+
+Treść zadania podaje jako realistyczne (dalej: nominalne) wartości parametrów $f = \qty{0.95}{Hz}$, $\amax = \ang{18}$, $\bmax = \ang{30}$, $\lfem = \qty{36}{cm}$ i $\ltib = \qty{32}{cm}$, a jako warunki początkowe $\alpha(0) = -\amax$, $\beta(0) = 0$ i $\gamma(0) = 0$, przy których chwila $t = 0$ odpowiada maksymalnemu wychyleniu kości udowej do tyłu~\cite{zadanie}. Zadaniem programu jest wyznaczenie parametrów $f$, $\amax$, $\bmax$, $\lfem$ i $\ltib$ z ciągu zmierzonych wartości $\xk(t)$, $\yk(t)$, $\xa(t)$ i $\ya(t)$.
+
+\subsection{Rozwiązanie układu w postaci zamkniętej}
+\label{sec:zamkniete}
+
+Równania na $\alpha$ i $\gamma$ w układzie~\eqref{eq:model} nie zawierają $\beta$. Po zróżniczkowaniu pierwszego z nich i podstawieniu trzeciego otrzymaliśmy równanie oscylatora harmonicznego $d^2\alpha/dt^2 = -\omega^2 \alpha$, gdzie $\omega = 2\pi f$, z rozwiązaniem
+\begin{equation}
+  \alpha(t) = -\amax \cos(\omega t), \qquad \gamma(t) = -\sin(\omega t).
+  \label{eq:alpha}
+\end{equation}
+Kąt $\alpha$ jest więc kosinusoidą o okresie $T = 1/f$, równym czasowi trwania cyklu chodu, a $f$ jest częstotliwością cykli. Punkt $\bigl(\alpha(t)/\amax, \gamma(t)\bigr)$ leży na okręgu jednostkowym, więc wyrażenie w nawiasie kwadratowym w~\eqref{eq:model} jest fazą cyklu przesuniętą o $\pi$:
+\begin{equation}
+  \theta(t) = \atantwo\!\left(\gamma(t), \frac{\alpha(t)}{\amax}\right) \bmod 2\pi = (\omega t + \pi) \bmod 2\pi .
+  \label{eq:theta}
+\end{equation}
+Po podstawieniu~\eqref{eq:alpha} i~\eqref{eq:theta} prawa strona równania na $\beta$ zależy tylko od czasu:
+\begin{equation}
+  \frac{d\beta(t)}{dt} = \frac{4}{3}\bmax \bigl[\sin^2(\omega t) + 2\,\theta(t) \sin(\omega t) \cos(\omega t)\bigr],
+  \label{eq:dbeta}
+\end{equation}
+a rozwiązaniem tego równania spełniającym warunek $\beta(0) = 0$ jest
+\begin{equation}
+  \beta(t) = \frac{2\bmax}{3\pi f}\, \theta(t) \sin^2(\omega t).
+  \label{eq:beta}
+\end{equation}
+Poza chwilami skoku $\theta$ zachodzi $d\theta/dt = \omega$, więc pochodna~\eqref{eq:beta} ma postać prawej strony~\eqref{eq:dbeta} ze współczynnikiem $2\bmax\omega/(3\pi f)$ zamiast $4\bmax/3$, a oba są równe, bo $2\omega/(3\pi f) = 4/3$. Funkcja $\theta$ skacze z $2\pi$ do $0$ w chwilach, w których $\sin(\omega t) = 0$, więc $\beta$ jest ciągła. Ze wzoru~\eqref{eq:beta} wynikają własności modelu wykorzystane dalej:
+\begin{itemize}
+  \item $\beta \geq 0$ i $\beta = 0$ w chwilach $0$, $T/2$, $T$, \ldots, więc w każdym cyklu $\beta$ ma dwa garby; pierwszy, w którym $\theta \in (\pi, 2\pi)$, jest wyższy.
+  \item Amplituda $\beta$ jest proporcjonalna do $\bmax/f$, więc $\bmax$ nie jest maksymalnym kątem zgięcia w stawie kolanowym; kształt przebiegu $\beta$ nie zależy od parametrów.
+  \item $\beta(t) = \bmax B(t)$, gdzie $B(t)$ to przebieg~\eqref{eq:beta} dla $\bmax = 1$, więc $\bmax$ można wyznaczyć liniową MNK.
+\end{itemize}
+
+W danych rzeczywistych cykle zaczynają się od kontaktu stopy z podłożem~\cite{vancriekinge}, a nie od maksymalnego wychylenia uda do tyłu. Dlatego wprowadziliśmy parametr $\tau$, czyli chwilę tego wychylenia, i we wzorach~\eqref{eq:alpha}--\eqref{eq:beta} zastąpiliśmy $t$ przez $t - \tau$. Wektor estymowanych parametrów ma więc postać $\pvec = [f, \amax, \bmax, \lfem, \ltib, \tau]^\mathrm{T}$.
+
+\subsection{Zastosowane metody}
+
+\paragraph{Rozwiązanie numeryczne układu~\eqref{eq:model}.}
+Dane syntetyczne wygenerowaliśmy, rozwiązując układ numerycznie funkcją \texttt{ode45}~\cite{ode45}. Implementuje ona jawną metodę Rungego--Kutty z parą wzorów rzędu 5 i 4 Dormanda--Prince'a~\cite{shampine} i dobiera krok tak, aby oszacowany błąd lokalny każdej składowej nie przekraczał większej z wartości: iloczynu tolerancji względnej RelTol i modułu składowej oraz tolerancji bezwzględnej AbsTol~\cite{ode45}. Rozwiązanie zamknięte~\eqref{eq:alpha}--\eqref{eq:beta} posłużyło jako wzorzec do sprawdzenia \texttt{ode45} oraz jako model w estymatorze.
+
+\paragraph{Kinematyka odwrotna.}
+Odwracając wzory~\eqref{eq:knee}--\eqref{eq:ankle}, z położeń w $n$-tej próbce wyznaczyliśmy kąty
+\begin{equation}
+  \alpha_n = \atantwo(\xk[,n], -\yk[,n]), \qquad \beta_n = \alpha_n + \atantwo(\xk[,n] - \xa[,n],\ \yk[,n] - \ya[,n])
+  \label{eq:ik}
+\end{equation}
+oraz długości kości $\lfem[,n] = \sqrt{\xk[,n]^2 + \yk[,n]^2}$ i $\ltib[,n] = \sqrt{(\xk[,n] - \xa[,n])^2 + (\yk[,n] - \ya[,n])^2}$, gdzie $\xk[,n]$, $\yk[,n]$, $\xa[,n]$, $\ya[,n]$ to zmierzone współrzędne w chwili $t_n$, $n = 1, \ldots, N$.
+
+\paragraph{Estymacja dwuetapowa.}
+W etapie A obliczyliśmy przybliżone wartości parametrów z jawnych wzorów (dla próbek pobranych z częstotliwością $\fs$), a w etapie B użyliśmy ich jako punktu startowego optymalizacji wszystkich parametrów jednocześnie. Etap A:
+\begin{enumerate}
+  \item $\hat{l}_\mathrm{f}$ i $\hat{l}_\mathrm{t}$ to mediany ciągów $\lfem[,n]$ i $\ltib[,n]$.
+  \item $\hat{f}$ to położenie najwyższego piku modułu DFT ciągu $\alpha_n - \bar{\alpha}$, gdzie $\bar{\alpha}$ to średnia $\alpha_n$, obliczonej algorytmem FFT~\cite{fft} po uzupełnieniu zerami do długości $\Nfft = 64 \cdot 2^{\lceil \log_2 N \rceil}$, co zagęszcza siatkę częstotliwości do kroku $\fs/\Nfft$.
+  \item Faza składowej o pulsacji $\omega$ przebiegu $\alpha(t) = \amax \cos(\omega t + \pi - \omega \tau)$ wynosi $\varphi = \pi - \omega\tau$. Obliczyliśmy więc $\varphi = \arg \sum_{n=1}^{N} (\alpha_n - \bar{\alpha})\, e^{-i \hat{\omega} t_n}$ dla $\hat{\omega} = 2\pi\hat{f}$ i przyjęliśmy $\hat{\tau} = \bigl((\pi - \varphi)/\hat{\omega}\bigr) \bmod (1/\hat{f})$.
+  \item Wartość skuteczna kosinusoidy o amplitudzie $\amax$ wynosi $\amax/\sqrt{2}$, więc przyjęliśmy $\hat{\alpha}_\mathrm{max} = \sqrt{2}\,\sqrt{\frac{1}{N - 1}\sum_{n=1}^{N} (\alpha_n - \bar{\alpha})^2}$.
+  \item $\hat{\beta}_\mathrm{max} = \sum_n B_n \beta_n \big/ \sum_n B_n^2$ (liniowa MNK), gdzie $B_n$ to wartość $B(t_n)$ obliczona dla $\hat{f}$ i $\hat{\tau}$.
+\end{enumerate}
+W etapie B zminimalizowaliśmy sumę kwadratów różnic między zmierzonymi położeniami a położeniami wynikającymi z modelu:
+\begin{equation}
+  \begin{split}
+    S(\pvec) = \sum_{n=1}^{N} \Bigl[ &\bigl(\xk(t_n; \pvec) - \xk[,n]\bigr)^2 + \bigl(\yk(t_n; \pvec) - \yk[,n]\bigr)^2 \\
+    {}+{} &\bigl(\xa(t_n; \pvec) - \xa[,n]\bigr)^2 + \bigl(\ya(t_n; \pvec) - \ya[,n]\bigr)^2 \Bigr],
+  \end{split}
+  \label{eq:cost}
+\end{equation}
+gdzie $\xk(t_n; \pvec)$ itd.\ to położenia obliczone ze wzorów~\eqref{eq:knee}--\eqref{eq:ankle} i~\eqref{eq:alpha}--\eqref{eq:beta}. Do minimalizacji użyliśmy funkcji \texttt{lsqnonlin} z algorytmem \emph{trust-region-reflective} do nieliniowej MNK z ograniczeniami przedziałowymi~\cite{lsqnonlin}. Jeśli błędy pomiaru są niezależne i mają jednakowy rozkład normalny, parametry minimalizujące $S(\pvec)$ są estymatami największej wiarygodności. Funkcja $S$ może mieć wiele minimów lokalnych względem $f$ i $\tau$, dlatego dobry punkt startowy z etapu A jest potrzebny.
+
+\paragraph{Metoda Monte Carlo i miary błędu.}
+Wpływ niepewności danych zbadaliśmy metodą Monte Carlo: dla danych syntetycznych o znanych parametrach $\pvec$ powtórzyliśmy estymację $M$ razy z różnymi realizacjami szumu. Błąd względny $j$-tego parametru w $m$-tym powtórzeniu wynosi $e_{j,m} = (\hat{p}_{j,m} - p_j)/p_j$, a dla $\tau$ liczyliśmy go cyklicznie względem okresu: $e_{6,m} = \bigl[(\hat{\tau}_m - \tau + T/2) \bmod T - T/2\bigr]/T$. Z $M$ powtórzeń obliczyliśmy obciążenie $b_j$ (średnią $e_{j,m}$), odchylenie standardowe $s_j$ oraz względny błąd średniokwadratowy $r_j = \sqrt{\frac{1}{M}\sum_{m} e_{j,m}^2}$. Jakość odtworzenia ruchu oceniliśmy przez RMSE położeń kolana z modelu względem położeń prawdziwych (bez szumu):
+\begin{equation}
+  \RMSE_\mathrm{k} = \sqrt{\frac{1}{N}\sum_{n=1}^{N} \Bigl[\bigl(\xk(t_n; \hat{\pvec}) - \xk(t_n; \pvec)\bigr)^2 + \bigl(\yk(t_n; \hat{\pvec}) - \yk(t_n; \pvec)\bigr)^2\Bigr]},
+  \label{eq:rmse}
+\end{equation}
+i analogicznie przez $\RMSE_\mathrm{a}$ dla kostki.
+
+\subsection{Dane rzeczywiste}
+\label{sec:dane}
+
+Przydatność modelu oceniliśmy na publicznym zbiorze danych chodu~\cite{vancriekinge, figshare}: zapisach 138 zdrowych osób dorosłych (21--86 lat) idących po płaskim torze z wybraną przez siebie prędkością, zarejestrowanych systemem Vicon z częstotliwością \qty{100}{Hz}. Położenia środków stawów wyznaczono z położeń markerów modelem Plug-in Gait~\cite{plugingait} i przefiltrowano filtrem Butterwortha o częstotliwości granicznej \qty{10}{Hz}. Każdy zapis obejmuje jeden cykl chodu (od kontaktu pięty z podłożem do następnego kontaktu tej samej pięty), znormalizowany w czasie do 1001 próbek. Współrzędne podano w milimetrach w układzie, w którym oś $X$ jest skierowana wzdłuż toru chodu, oś $Y$ w poprzek toru, a oś $Z$ pionowo, a chwile kontaktu pięty w numerach klatek nagrania~\cite{vancriekinge}. Wykorzystaliśmy punkty FEP (środek stawu biodrowego), FEO (środek stawu kolanowego) i TIO (środek stawu skokowego) modelu Plug-in Gait, co potwierdził prowadzący zajęcia.
+
+\paragraph{Ocena dopasowania modelu do danych rzeczywistych.}
+Dla danych rzeczywistych obliczyliśmy $\RMSE_\mathrm{k}$ i $\RMSE_\mathrm{a}$ ze wzoru~\eqref{eq:rmse}, wstawiając w miejsce położeń prawdziwych położenia zmierzone, oraz analogicznie RMSE kątów, np.\ $\RMSE_\alpha = \sqrt{\frac{1}{N}\sum_{n=1}^{N} \bigl(\alpha_n - \alpha(t_n; \hat{\pvec})\bigr)^2}$. Dla każdej współrzędnej osobno obliczyliśmy współczynnik determinacji
+\begin{equation}
+  R^2 = 1 - \frac{\sum_{n=1}^{N} (w_n - \hat{w}_n)^2}{\sum_{n=1}^{N} (w_n - \bar{w})^2},
+  \label{eq:r2}
+\end{equation}
+gdzie $w_n$ to zmierzona wartość jednej ze współrzędnych $\xk$, $\yk$, $\xa$, $\ya$ w $n$-tej próbce, $\hat{w}_n$ to wartość z modelu, a $\bar{w}$ to średnia $w_n$; $R^2$ jest częścią zmienności współrzędnej wyjaśnioną przez model. Miejsca, w których model odbiega od danych, wskazaliśmy za pomocą residuów kątów $\alpha_n - \alpha(t_n; \hat{\pvec})$ i $\beta_n - \beta(t_n; \hat{\pvec})$ uśrednionych po cyklach.

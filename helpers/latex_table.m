@@ -1,6 +1,6 @@
 function latex_table(name, header, rows, align)
 % Write a booktabs tabular to results/tables/<name>.tex.
-% header: 1xK cellstr, rows: NxK cellstr of ready LaTeX cells.
+% header is a 1 x K cellstr and rows an N x K cellstr of ready LaTeX cells.
 
 if nargin < 4, align = repmat('c', 1, numel(header)); end
 outDir = fullfile(fileparts(fileparts(mfilename('fullpath'))), 'results', 'tables');
