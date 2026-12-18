@@ -16,12 +16,18 @@ Parameter estimation for an ODE model of leg motion during walking, in MATLAB. T
 
 Relative RMS error of the estimates at σ = 1 cm (nominal parameters, 500 runs):
 
+<div align="center">
+
 | Noise | $f$ | $\alpha_{max}$ | $\beta_{max}$ | $l_f$ | $l_t$ | $\tau$ (of the period) |
 |-------|----:|---------------:|--------------:|------:|------:|-----------------------:|
 | white Gaussian | 0.03% | 0.27% | 0.55% | 0.13% | 0.20% | 0.07% |
 | AR(1), $\rho = 0.9$ | 0.09% | 1.0% | 2.1% | 0.54% | 0.84% | 0.24% |
 
+</div>
+
 **Real data.** The model was fitted to every gait cycle of the [Van Criekinge et al. (2023)](https://doi.org/10.1038/s41597-023-02767-y) dataset: 138 able-bodied adults aged 21–86, recorded with Vicon at 100 Hz. Medians (IQR) over subjects:
+
+<div align="center">
 
 | Fit error | Median (IQR) |
 |-----------|-------------:|
@@ -29,6 +35,8 @@ Relative RMS error of the estimates at σ = 1 cm (nominal parameters, 500 runs):
 | Ankle position RMSE | 6.4 cm (6.0–6.9) |
 | Hip angle $\alpha$ RMSE | 4.4° (3.4–5.8) |
 | Knee angle $\beta$ RMSE | 11.0° (9.1–13.5) |
+
+</div>
 
 <p align="center"><img src="results/readme/mean_angles.png" alt="Mean hip and knee angles over all cycles, measured vs model" width="90%"></p>
 
@@ -38,23 +46,27 @@ The model follows the thigh well but the knee poorly. This comes from the form o
 
 The model, given in the task statement, describes the hip angle $\alpha$ and the knee angle $\beta$ with three ODEs ($\gamma$ is an auxiliary variable):
 
-$$
+```math
 \begin{aligned}
 \dot\alpha &= -2\pi f\,\alpha_{max}\,\gamma \\
-\dot\beta &= \tfrac{4}{3}\gamma^2\beta_{max} + \tfrac{8}{3}\,\gamma\,\alpha\,\frac{\beta_{max}}{\alpha_{max}}\left[\operatorname{atan2}\left(\gamma, \frac{\alpha}{\alpha_{max}}\right) \bmod 2\pi\right] \\
+\dot\beta &= \tfrac{4}{3}\gamma^2\beta_{max} + \tfrac{8}{3}\,\gamma\,\alpha\,\frac{\beta_{max}}{\alpha_{max}}\left[\mathrm{atan2}\left(\gamma, \frac{\alpha}{\alpha_{max}}\right) \bmod 2\pi\right] \\
 \dot\gamma &= \frac{2\pi f}{\alpha_{max}}\,\alpha
 \end{aligned}
-$$
+```
 
 where $f$ is the cadence and $\alpha_{max}$, $\beta_{max}$ set the ranges of the angles. With the hip at the origin, the knee and ankle positions are
 
-$$x_k = l_f \sin\alpha, \quad y_k = -l_f \cos\alpha, \quad x_a = x_k - l_t \sin(\beta - \alpha), \quad y_a = y_k - l_t \cos(\beta - \alpha)$$
+```math
+x_k = l_f \sin\alpha, \quad y_k = -l_f \cos\alpha, \quad x_a = x_k - l_t \sin(\beta - \alpha), \quad y_a = y_k - l_t \cos(\beta - \alpha)
+```
 
 where $l_f$ and $l_t$ are the lengths of the femur and tibia.
 
 **Closed-form solution.** The equations for $\alpha$ and $\gamma$ form a harmonic oscillator, and after substituting it the equation for $\beta$ can be integrated directly. With $\omega = 2\pi f$ and $\theta(t) = (\omega t + \pi) \bmod 2\pi$:
 
-$$\alpha(t) = -\alpha_{max}\cos\omega t, \qquad \beta(t) = \frac{2\beta_{max}}{3\pi f}\,\theta(t)\sin^2\omega t$$
+```math
+\alpha(t) = -\alpha_{max}\cos\omega t, \qquad \beta(t) = \frac{2\beta_{max}}{3\pi f}\,\theta(t)\sin^2\omega t
+```
 
 This solution was used to check `ode45` and as a fast model in the estimator. A time shift $\tau$ of the cycle start is added for real data, so the estimated parameters are $\mathbf{p} = [f, \alpha_{max}, \beta_{max}, l_f, l_t, \tau]$.
 
